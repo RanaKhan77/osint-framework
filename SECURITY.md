@@ -14,4 +14,8 @@ Document extraction runs in a separate process with a restricted environment, fi
 
 The SQLite audit chain detects changes unless an attacker rewrites and recomputes it. Deleting or choosing a different state directory also resets local limits; the system does not claim adversarial enforcement against the machine owner. Do not weaken these controls to work around a source denial.
 
-Report vulnerabilities privately to the repository maintainers once a hosting location and contact are established. Do not include live secrets or personal datasets in public issues. This local deliverable has not been published to a repository.
+Report vulnerabilities privately through GitHub Security Advisories at https://github.com/nimeshupadhyay12/osint-framework/security/advisories/new. Do not include live secrets or personal datasets in public issues.
+
+## Known dependency advisories
+
+As of 2026-12-11, `orjson` 3.13.0 — installed transitively through the optional `extraction` extra (`scrapling`) — has four public advisories: `PYSEC-2026-4403` through `PYSEC-2026-4406`. PyPI does not yet offer a fixed release. The CI dependency audit temporarily ignores these four IDs; progress is tracked in issue #1. Install without `[extraction]` if you do not need HTML extraction. Remove the CI ignores and this note once a fixed release is available.

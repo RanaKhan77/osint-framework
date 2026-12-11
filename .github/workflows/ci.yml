@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install -e '.[dev]'
+      - run: python -m pip install -e '.[dev,security,team,evidence,extraction,exchange,documents]'
       - run: python -m pytest -q
       - run: python -m ruff check src tests scripts
       - run: python scripts/check_secrets.py
@@ -62,7 +62,16 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install --upgrade 'pip>=26.2.1,<27'
       - run: python -m pip install '.[team,security,postgres,evidence,exchange,extraction]' pip-audit
-      - run: python -m pip_audit --local --format cyclonedx-json --output sbom.cdx.json
+      # orjson 3.13.0 (transitive via scrapling's extraction extra) has four
+      # advisories with no fixed release as of 2026-12-11. Tracking: issue #1.
+      # Remove these ignores once a fixed orjson release is available.
+      - run: |
+          python -m pip_audit --local \
+            --ignore-vuln PYSEC-2026-4403 \
+            --ignore-vuln PYSEC-2026-4404 \
+            --ignore-vuln PYSEC-2026-4405 \
+            --ignore-vuln PYSEC-2026-4406 \
+            --format cyclonedx-json --output sbom.cdx.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

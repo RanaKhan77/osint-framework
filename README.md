@@ -6,9 +6,21 @@
 
 A working Python toolkit for bounded public-data collection, offline tool imports, and evidence graphs. MIT licensed. Python 3.11+. Runs on Windows, Linux, and macOS.
 
-Version **0.14.0** adds cited organization-match review, local exact/perceptual image comparison, assistant support warnings, labelled research evaluation and abrupt-worker recovery tests. It also fixes historical comparisons when search terms or language scope changes. The toolkit includes **41 source modules**, **22 import contracts**, reviewed research workflows and an optional team API.
+Version **0.14.1** is a CI, packaging, and documentation refresh with no runtime behavior changes. **0.14.0** added cited organization-match review, local exact/perceptual image comparison, assistant support warnings, labelled research evaluation and abrupt-worker recovery tests, and fixed historical comparisons when search terms or language scope changes. The toolkit includes **41 source modules**, **22 import contracts**, reviewed research workflows and an optional team API.
 
 For your own investigations, run **Launch OSINT.cmd** and read the [current handover guide](docs/release-v014.md). **Start Personal Test.cmd** is an optional separate fictional trial. The [original approved plan](docs/approved-plan.txt), [item-by-item completion register](docs/plan-status.md), and [50-project content review](docs/repository-content-review.json) distinguish working features from acceptance gaps. Matching identifiers do not prove common identity; this is not whole-internet search or guaranteed reverse-phone discovery.
+
+## What it looks like
+
+| Research desk | Evidence and citations |
+| --- | --- |
+| ![Research desk](https://raw.githubusercontent.com/nimeshupadhyay12/osint-framework/main/docs/images/home.png) | ![Evidence review](https://raw.githubusercontent.com/nimeshupadhyay12/osint-framework/main/docs/images/evidence.png) |
+
+| Guided investigation | Phone workflow |
+| --- | --- |
+| ![Guided investigation](https://raw.githubusercontent.com/nimeshupadhyay12/osint-framework/main/docs/images/investigate.png) | ![Phone workflow](https://raw.githubusercontent.com/nimeshupadhyay12/osint-framework/main/docs/images/phone-desktop.png) |
+
+Screenshots use the bundled synthetic demonstration; they contain no live personal data.
 
 ## Start the desktop
 

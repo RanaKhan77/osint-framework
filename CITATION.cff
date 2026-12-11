@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, cite it using these metadata."
+title: "OSINT Correlation Framework"
+abstract: "Evidence-first OSINT collection, tool interoperability, and conservative correlation."
+authors:
+  - family-names: Upadhyay
+    given-names: Nimesh
+    alias: nimeshupadhyay12
+    website: "https://github.com/nimeshupadhyay12"
+version: 0.14.1
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/nimeshupadhyay12/osint-framework"
+url: "https://github.com/nimeshupadhyay12/osint-framework"
+keywords:
+  - osint
+  - threat-intelligence
+  - incident-response
+  - python

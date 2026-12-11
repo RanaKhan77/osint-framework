@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "osint-correlation-framework"
-version = "0.14.0"
+version = "0.14.1"
 description = "Evidence-first OSINT collection, tool interoperability, and conservative correlation"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -42,7 +42,7 @@ osint-desktop = "osint_framework.desktop:main"
 packages = ["src/osint_framework"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/docs", "/examples", "/scripts", "/.github", "/deploy", "/Dockerfile", "/.dockerignore", "/pyproject.toml", "/README.md", "/LICENSE", "/LEGAL.md", "/ETHICS.md", "/SECURITY.md", "/CONTRIBUTING.md", "/CHANGELOG.md", "/.env.example", "/.gitignore", "/osint.ps1", "/Launch OSINT.cmd", "/Start Personal Test.cmd", "/Start Local Assistant.cmd", "/Setup OSINT.cmd", "/requirements-dev.lock"]
+include = ["/src", "/tests", "/docs", "/examples", "/scripts", "/.github", "/deploy", "/Dockerfile", "/.dockerignore", "/pyproject.toml", "/README.md", "/LICENSE", "/LEGAL.md", "/ETHICS.md", "/SECURITY.md", "/CONTRIBUTING.md", "/CODE_OF_CONDUCT.md", "/CITATION.cff", "/CHANGELOG.md", "/.env.example", "/.gitignore", "/osint.ps1", "/Launch OSINT.cmd", "/Start Personal Test.cmd", "/Start Local Assistant.cmd", "/Setup OSINT.cmd", "/requirements-dev.lock"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.1 - 2026-12-11
+
+- Fix the CI test job to install the optional security, team, evidence, extraction, exchange, and document dependencies.
+- Document the upstream `orjson` 3.13.0 advisories and track the temporary audit exception in issue #1.
+- Add screenshots, contribution guidance, issue templates, citation metadata, and a documentation index.
+- No runtime behavior changes.
+
 ## 0.14.0 — 2026-09-29
 
 - Add cited organizational match candidates, with legal-identifier/jurisdiction conflicts and no automatic merges.

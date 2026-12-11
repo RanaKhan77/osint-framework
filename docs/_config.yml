@@ -1,0 +1,6 @@
+title: OSINT Correlation Framework
+description: Evidence-first OSINT collection, tool interoperability, and conservative correlation.
+theme: jekyll-theme-minimal
+show_downloads: false
+plugins:
+  - jekyll-relative-links

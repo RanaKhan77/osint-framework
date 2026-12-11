@@ -1,0 +1,57 @@
+name: osint
+x-app: &app
+  build: ..
+  environment: &env
+    OSINT_DATABASE_URL: postgresql://osint:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/osint
+    OSINT_STATE: /data/state
+    OSINT_TRUSTED_HOSTS: ${OSINT_TRUSTED_HOSTS:-localhost,127.0.0.1}
+    OSINT_OIDC_ISSUER: ${OSINT_OIDC_ISSUER:-}
+    OSINT_OIDC_AUDIENCE: ${OSINT_OIDC_AUDIENCE:-}
+    OSINT_OIDC_JWKS_URL: ${OSINT_OIDC_JWKS_URL:-}
+    OSINT_OIDC_REQUIRED_ACR: ${OSINT_OIDC_REQUIRED_ACR:-}
+  volumes:
+    - evidence:/data
+  read_only: true
+  init: true
+  mem_limit: 1g
+  cpus: 2
+  pids_limit: 128
+  restart: on-failure:3
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+  tmpfs:
+    - /tmp:size=64m,noexec,nosuid
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:17
+    mem_limit: 1g
+    cpus: 2
+    pids_limit: 256
+    environment:
+      POSTGRES_DB: osint
+      POSTGRES_USER: osint
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U osint -d osint"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8765:8765"]
+  worker:
+    <<: *app
+    command: [osint, jobs, worker, --state, /data/state, --out, /data/reports, --continuous]
+volumes:
+  evidence:
+  database:

@@ -1,0 +1,10 @@
+{
+  "purpose": "Synthetic multi-identifier workflow demonstration",
+  "authorized": true,
+  "max_requests": 30,
+  "seeds": [
+    {"type": "phone", "query": "+12025550123"},
+    {"type": "email", "query": "hello@example.org"},
+    {"type": "url", "query": "https://example.org/profiles/demo"}
+  ]
+}

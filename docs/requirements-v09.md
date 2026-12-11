@@ -1,0 +1,20 @@
+# Requirements coverage after v0.9
+
+This is an implementation inventory, not a claim that every source or every upstream repository feature is available. The current deployment has no API accounts or licensed datasets supplied. A government research purpose does not itself provision platform access.
+
+| Requirement | Delivered capability | Remaining limitation or external dependency |
+|---|---|---|
+| Multiple starting identifiers | Desktop, CLI and team plans with up to ten explicit seeds, no-key source selection, shared request allocation and one case | No assumption all seeds identify one person; no unrestricted population enumeration |
+| Explainable correlation | Source-cited contact/profile claim paths, review decisions, origin information, timestamps and conservative typed entities | Representative real-world precision/recall needs a lawful labelled dataset and analyst evaluation; no probability of identity is advertised |
+| Social profiles | Existing GitHub/Bluesky sources, Sherlock/Maigret imports, WhatsMyName candidate imports, new explicit public-profile claims | No arbitrary LinkedIn/Instagram/Facebook account API. Import requires approved observations converted into the documented contract |
+| Email research | Existing DNS/MX/SPF/DMARC, scoped public page/document evidence, search when configured, public-profile claims | DNS does not prove mailbox existence or ownership; existing HIBP/Hunter connectors require access and may not be free |
+| Phone research | Offline normalization/numbering metadata, scoped pages, public source claims, optional existing indexed search/Twilio connectors | No universal subscriber directory, guaranteed linked email, current carrier or live location. Extra providers need configuration |
+| Broad web discovery | Existing public indexes, archives, CT/DNS/RDAP sources, bounded crawlers, Scrapling, Trafilatura, structured page extraction and explicit Playwright rendering | Indexes are partial. Direct pages need permitted scope; browser execution stays explicit. Search-provider keys may be needed |
+| Tool interoperability | 37 collection modules and 20 import contracts, reviewed binary runners, STIX/MISP interchange, repository coverage map | These integrate supported subsets; upstream tool popularity is not feature parity or an accuracy guarantee |
+| Documents and media | Existing PDF/DOCX/text/OCR plus new local image metadata, SHA-256 duplicate check and perceptual hash comparison | Tesseract/language packs are external; audio/video, reverse-image providers and face identification are not implemented |
+| Investigation playbooks | Saved plans, finite jobs/schedules, evidence-linked follow-up proposals requiring individual review, cancellation and provider health | No autonomous expansion into unrelated people; plan seed count and request budgets are bounded |
+| Access and data protection | Existing encryption, case roles, token expiry/revocation, optional OIDC, audits, signed evidence, source allowlists, plus case holds | TLS/IdP/MFA setup, administrator processes, threat modelling and independent assessment remain deployment work |
+| Recovery and retention | Verified SQLite backup/restore with pending-job cancellation; holds and activity-aware retention | External evidence/backups need their own retention; PostgreSQL recovery, high availability and complete disaster recovery drills remain deployment-specific |
+| Quality gates | Existing parser/provider fixtures and benchmarks, new negative identity-bridge controls, queue concurrency/rollback, API isolation, encrypted storage and recovery tests | Synthetic results do not measure entire-web recall, current provider uptime or real-world person-identification accuracy |
+
+Version 0.9 uses additive tables and keeps existing cases/reports intact. No automatic conversion between SQLite and PostgreSQL is included. Existing production acceptance gaps include a real PostgreSQL environment, external IdP/OpenCTI integration, operating-scale load testing, signed build provenance and an independent security review. These cannot be honestly marked complete from local fixtures alone.

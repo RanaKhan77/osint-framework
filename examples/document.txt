@@ -1,0 +1,5 @@
+SYNTHETIC FIXTURE — NOT A REAL INVESTIGATION
+
+Example Organization publishes its website as example.org.
+Fictional contact details: hello@example.org and +1 202-555-0123.
+This document is for testing extraction, evidence locations and source hashes.

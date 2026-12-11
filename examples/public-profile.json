@@ -1,0 +1,13 @@
+{
+  "schema_version": "public-profile-v1",
+  "profile_url": "https://example.org/profiles/demo",
+  "source_url": "https://example.org/profiles/demo",
+  "observed_at": "2026-01-01T00:00:00Z",
+  "collection_basis": "Invented synthetic example for offline testing; no website was queried",
+  "visibility": "subject_provided",
+  "claims": [
+    {"type": "name", "value": "Synthetic Example", "excerpt": "Fictional profile: Synthetic Example"},
+    {"type": "email", "value": "hello@example.org", "excerpt": "Fictional contact: hello@example.org"},
+    {"type": "profile", "value": "https://example.org/profiles/second-demo", "excerpt": "Fictional linked profile: https://example.org/profiles/second-demo"}
+  ]
+}

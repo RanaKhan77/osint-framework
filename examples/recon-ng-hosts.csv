@@ -1,0 +1,3 @@
+host,ip_address,region,country,latitude,longitude,module
+www.example.org,192.0.2.10,,,,,synthetic/fixture
+outside.example.net,192.0.2.20,,,,,synthetic/fixture

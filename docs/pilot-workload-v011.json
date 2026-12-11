@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "requests": 90,
+  "failures": 0,
+  "concurrent_clients": 3,
+  "elapsed_seconds": 31.203999999997905,
+  "median_ms": 30.999999988125637,
+  "p95_ms": 78.00000000861473,
+  "audit_valid": true,
+  "scope": "Thirty paced iterations per client, local ASGI TestClient and SQLite, synthetic notes and assessments. No HTTP/TLS, PostgreSQL, IdP, provider or sustained production-load validation."
+}

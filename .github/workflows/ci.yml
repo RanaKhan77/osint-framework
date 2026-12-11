@@ -1,0 +1,70 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q
+      - run: python -m ruff check src tests scripts
+      - run: python scripts/check_secrets.py
+      - run: python -m osint_framework benchmark
+      - run: python -m pip install hatchling && python -m build --no-isolation
+  desktop:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev,desktop,crawler,extraction,browser,exchange,documents,security,team,postgres,evidence]'
+      - run: python -m playwright install chromium
+      - run: python -m pytest -q
+        env:
+          QT_QPA_PLATFORM: offscreen
+          OSINT_TEST_BROWSER: '1'
+      - run: python -m pip check
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: osint
+          POSTGRES_PASSWORD: synthetic_ci_only
+          POSTGRES_DB: osint
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U osint -d osint"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev,postgres,security,team]'
+      - run: python -m pytest tests/test_postgres.py -q
+        env:
+          OSINT_TEST_POSTGRES_URL: postgresql://osint:synthetic_ci_only@localhost:5432/osint
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --upgrade 'pip>=26.2.1,<27'
+      - run: python -m pip install '.[team,security,postgres,evidence,exchange,extraction]' pip-audit
+      - run: python -m pip_audit --local --format cyclonedx-json --output sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-sbom
+          path: sbom.cdx.json

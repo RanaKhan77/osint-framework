@@ -1,0 +1,2 @@
+www.example.org
+docs.example.org

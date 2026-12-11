@@ -1,0 +1,1689 @@
+{
+  "checked_at": "2026-09-26T07:23:46.778607+00:00",
+  "results": [
+    {
+      "repository": "OpenOSINT/OpenOSINT",
+      "checked_at": "2026-09-26T07:23:33.484952+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1066,
+          "sha256": "cba0fd452b1442f9d9a8b7f35e1457bf9fa4832ffe7ad6eaf26d10177f217ab1",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "234ae4f0e9e8eced1045c9034d3f40528c72ce65",
+          "reference": "https://github.com/OpenOSINT/OpenOSINT/blob/main/LICENSE"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 3376,
+          "sha256": "bad8d6ee43c535dfaa1d67ab410e0a76cda76f1713d115b43d2d469c1255cd2d",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "mcp>=1.0.0,<2",
+            "anthropic>=0.40.0",
+            "requests>=2.31.0",
+            "python-whois>=0.9.0",
+            "rich>=13.0.0",
+            "prompt_toolkit>=3.0.0",
+            "python-dotenv>=1.0.0",
+            "aiohttp>=3.9.0",
+            "dnspython>=2.6.0",
+            "fastapi>=0.110.0",
+            "uvicorn[standard]>=0.29.0",
+            "sse-starlette>=1.8.0",
+            "httpx>=0.27.0",
+            "asyncpg>=0.29.0",
+            "cryptography>=41.0.0",
+            "pyyaml>=6.0",
+            "reportlab>=4.0",
+            "authlib>=1.3.0",
+            "itsdangerous>=2.1.0"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "da2565f9df1465300b247d0212e09244d99528e9",
+          "reference": "https://github.com/OpenOSINT/OpenOSINT/blob/main/pyproject.toml"
+        }
+      ],
+      "existing_decision": "Use as an architecture reference; existing engine avoids a second orchestrator.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "seekr-osint/seekr",
+      "checked_at": "2026-09-26T07:23:33.563213+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/seekr-osint/seekr/blob/main/LICENSE"
+        },
+        {
+          "path": "go.mod",
+          "bytes": 9547,
+          "sha256": "4af2a60ecc670976a6a09deb3af70a9a64e17e5603fe6a6b20c3aa4a31db3617",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "github.com/PuerkitoBio/goquery v1.8.1",
+            "github.com/cristalhq/acmd v0.11.1",
+            "github.com/dgraph-io/badger/v4 v4.2.0",
+            "github.com/gin-contrib/cors v1.4.0",
+            "github.com/gin-gonic/gin v1.9.1",
+            "github.com/go-git/go-git/v5 v5.8.1",
+            "github.com/gocolly/colly v1.2.0",
+            "github.com/hugolgst/rich-go v0.0.0-20210925091458-d59fb695d9c0",
+            "github.com/likexian/whois v1.15.0",
+            "github.com/manifoldco/promptui v0.9.0",
+            "github.com/mcuadros/go-defaults v1.2.0",
+            "github.com/mholt/archiver/v4 v4.0.0-alpha.8",
+            "github.com/nyaruka/phonenumbers v1.1.8",
+            "github.com/pelletier/go-toml v1.9.5",
+            "github.com/pemistahl/lingua-go v1.3.4",
+            "github.com/projectdiscovery/subfinder/v2 v2.6.2",
+            "github.com/rocketlaunchr/google-search v1.1.6",
+            "github.com/seekr-osint/wayback-machine-golang v1.1.1",
+            "github.com/src-d/enry/v2 v2.1.0",
+            "github.com/sundowndev/phoneinfoga/v2 v2.10.8",
+            "github.com/tkrajina/typescriptify-golang-structs v0.1.10",
+            "aead.dev/minisign v0.2.0",
+            "dario.cat/mergo v1.0.0",
+            "github.com/Masterminds/semver/v3 v3.2.1",
+            "github.com/Microsoft/go-winio v0.6.1",
+            "github.com/Mzack9999/go-http-digest-auth-client v0.6.1-0.20220414142836-eb8883508809",
+            "github.com/ProtonMail/go-crypto v0.0.0-20230717121422-5aa5874ade95",
+            "github.com/VividCortex/ewma v1.2.0",
+            "github.com/acomagu/bufpipe v1.0.4",
+            "github.com/akrylysov/pogreb v0.10.1",
+            "github.com/alecthomas/chroma v0.10.0",
+            "github.com/andybalholm/brotli v1.0.5",
+            "github.com/andybalholm/cascadia v1.3.2",
+            "github.com/antchfx/htmlquery v1.3.0",
+            "github.com/antchfx/xmlquery v1.3.17",
+            "github.com/antchfx/xpath v1.2.4",
+            "github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2",
+            "github.com/aymanbagabas/go-osc52/v2 v2.0.1",
+            "github.com/aymerick/douceur v0.2.0",
+            "github.com/bodgit/plumbing v1.3.0",
+            "github.com/bodgit/sevenzip v1.4.3",
+            "github.com/bodgit/windows v1.0.1",
+            "github.com/bytedance/sonic v1.10.0",
+            "github.com/cespare/xxhash/v2 v2.2.0",
+            "github.com/charmbracelet/glamour v0.6.0",
+            "github.com/cheggaaa/pb/v3 v3.1.4",
+            "github.com/chenzhuoyu/base64x v0.0.0-20230717121745-296ad89f973d",
+            "github.com/chenzhuoyu/iasm v0.9.0",
+            "github.com/chzyer/readline v1.5.1",
+            "github.com/cloudflare/circl v1.3.3",
+            "github.com/cnf/structhash v0.0.0-20201127153200-e1b16c1ebc08",
+            "github.com/corpix/uarand v0.2.0",
+            "github.com/dgraph-io/ristretto v0.1.1",
+            "github.com/dimchansky/utfbom v1.1.1",
+            "github.com/dlclark/regexp2 v1.10.0",
+            "github.com/dsnet/compress v0.0.1",
+            "github.com/dustin/go-humanize v1.0.1",
+            "github.com/emirpasic/gods v1.18.1",
+            "github.com/fatih/color v1.15.0",
+            "github.com/gabriel-vasile/mimetype v1.4.2",
+            "github.com/gaukas/godicttls v0.0.4",
+            "github.com/gin-contrib/sse v0.1.0",
+            "github.com/go-git/gcfg v1.5.1-0.20230307220236-3a3c6141e376",
+            "github.com/go-git/go-billy/v5 v5.4.1",
+            "github.com/go-playground/locales v0.14.1",
+            "github.com/go-playground/universal-translator v0.18.1",
+            "github.com/go-playground/validator/v10 v10.15.1",
+            "github.com/gobwas/glob v0.2.3",
+            "github.com/goccy/go-json v0.10.2",
+            "github.com/gocolly/colly/v2 v2.1.0",
+            "github.com/gogo/protobuf v1.3.2",
+            "github.com/golang/glog v1.1.2",
+            "github.com/golang/groupcache v0.0.0-20210331224755-41bb18bfe9da",
+            "github.com/golang/protobuf v1.5.3",
+            "github.com/golang/snappy v0.0.4",
+            "github.com/google/flatbuffers v23.5.26+incompatible",
+            "github.com/google/go-github/v30 v30.1.0",
+            "github.com/google/go-querystring v1.1.0",
+            "github.com/gorilla/css v1.0.0",
+            "github.com/hako/durafmt v0.0.0-20210608085754-5c1018a4e16b",
+            "github.com/hashicorp/errwrap v1.1.0",
+            "github.com/hashicorp/go-immutable-radix v1.3.1",
+            "github.com/hashicorp/go-multierror v1.1.1",
+            "github.com/hashicorp/go-uuid v1.0.1",
+            "github.com/hashicorp/golang-lru v1.0.2",
+            "github.com/jbenet/go-context v0.0.0-20150711004518-d14ea06fba99",
+            "github.com/json-iterator/go v1.1.12",
+            "github.com/kennygrant/sanitize v1.2.4",
+            "github.com/kevinburke/ssh_config v1.2.0",
+            "github.com/klauspost/compress v1.16.7",
+            "github.com/klauspost/cpuid/v2 v2.2.5",
+            "github.com/klauspost/pgzip v1.2.6",
+            "github.com/leodido/go-urn v1.2.4",
+            "github.com/lib/pq v1.10.9",
+            "github.com/logrusorgru/aurora v2.0.3+incompatible",
+            "github.com/lucasb-eyer/go-colorful v1.2.0",
+            "github.com/mattn/go-colorable v0.1.13",
+            "github.com/mattn/go-isatty v0.0.19",
+            "github.com/mattn/go-runewidth v0.0.15",
+            "github.com/mholt/archiver v3.1.1+incompatible"
+          ],
+          "dependencies_truncated": true,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "d3531aacecad3e00e9819b2bd4b69ea8d7c9834f",
+          "reference": "https://github.com/seekr-osint/seekr/blob/main/go.mod"
+        }
+      ],
+      "existing_decision": "Compare workflow and exports; keep one case store and collection engine.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "Lucksi/Mr.Holmes",
+      "checked_at": "2026-09-26T07:23:33.564211+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35150,
+          "sha256": "fce02ebb691c768cde194afbe91b8025fd7b1f49031f33996deb246a5926f0e2",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "228f9b3eb236ff1912cf3943dd7b407688d63310",
+          "reference": "https://github.com/Lucksi/Mr.Holmes/blob/master/LICENSE"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 103,
+          "sha256": "cdb3dd24fdf5eab4293a22fe3522b85ec32c71df42d837b806175294191e25fd",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "PyQRCode==1.2.1",
+            "phonenumbers==8.12.25",
+            "requests>=2.31.0",
+            "pdfkit==1.0.0",
+            "beautifulsoup4==4.9.3",
+            "stem>=1.4.0"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "06b3be4a36141a315f4d4144e83c0aaf449d257b",
+          "reference": "https://github.com/Lucksi/Mr.Holmes/blob/master/requirements.txt"
+        }
+      ],
+      "existing_decision": "Compare capability coverage; no embedded upstream runtime.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "AnonCatalyst/Ominis-OSINT",
+      "checked_at": "2026-09-26T07:23:34.669440+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1069,
+          "sha256": "d5088400bbe6e71d107c7ddaff0059a5b21261b61c1a89966210101439e115d0",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f44c5e72eff4e4e47a6cb043da6823afa1a3e326",
+          "reference": "https://github.com/AnonCatalyst/Ominis-OSINT/blob/main/LICENSE"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 445,
+          "sha256": "e5a2a224e9ba5a282fb2a2c86de871309ae057f8f5eabc897d30d06ed87df484",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "beautifulsoup4==4.15.0",
+            "colorama==0.4.6",
+            "requests==2.34.2",
+            "google-search-results==2.4.2",
+            "httpx==0.28.1",
+            "tenacity==9.1.4",
+            "requests_html==0.10.0",
+            "aiohttp==3.14.3",
+            "urllib3==2.7.0",
+            "asyncio==4.0.0",
+            "lxml_html_clean",
+            "html_clean",
+            "anyio>=4.14.2",
+            "zipp>=4.1.0",
+            "validators==0.35.0",
+            "tqdm==4.70.0",
+            "ipwhois==1.3.0",
+            "fake_useragent",
+            "PyQt6==6.11.0",
+            "dnspython>=2.8.0 # not directly required, pinned by Snyk to avoid a vulnerability",
+            "aiohttp-socks==0.12.0",
+            "python-socks[asyncio]>=2.8.2"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "989f48d8ebb3f45ccb73d93f61902e750a8b1878",
+          "reference": "https://github.com/AnonCatalyst/Ominis-OSINT/blob/main/requirements.txt"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 3242,
+          "sha256": "2b6e2fbceaf694a55850a636be4a96ee9eb198baa49acbfcbc4af4224e028064",
+          "kind": "dependency manifest",
+          "direct_dependencies": [],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "c65d9f3da01a33c71bfa37c867e83fd605ad2442",
+          "reference": "https://github.com/AnonCatalyst/Ominis-OSINT/blob/main/setup.py"
+        }
+      ],
+      "existing_decision": "Evaluate search-result export; provider access and format need testing.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "AnonCatalyst/Odinova",
+      "checked_at": "2026-09-26T07:23:34.689761+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1075,
+          "sha256": "c0530871fdc20193c7f4158a41aafa0c6068ea309b9b973d39ddc0c6cf59d844",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "dc657d457fec9ed5b4623e95cf27c2c07a29dff9",
+          "reference": "https://github.com/AnonCatalyst/Odinova/blob/main/LICENSE"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 1162,
+          "sha256": "2ccc022138c28001fd17b9cf4ab65193f1ab2ee801a0d6d1663a4f1e0ceeac60",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "PyQt6==6.11.0  # Python 3.13-compatible",
+            "numpy==2.1.3  # Python 3.13-compatible",
+            "markdown==3.4.1  # Example version, adjust as necessary",
+            "gitpython==3.1.41  # Example version, adjust as necessary",
+            "beautifulsoup4==4.12.2  # Example version, adjust as necessary",
+            "colorama==0.4.6  # Example version, adjust as necessary",
+            "fake_useragent==1.1.1  # Example version, adjust as necessary",
+            "requests==2.32.4  # Example version, adjust as necessary",
+            "google-search-results==2.4.0  # Example version, adjust as necessary",
+            "httpx==0.24.0  # Example version, adjust as necessary",
+            "tenacity==8.2.2  # Example version, adjust as necessary",
+            "requests_html==0.10.0  # Example version, adjust as necessary",
+            "aiohttp==3.13.3  # Example version, adjust as necessary",
+            "urllib3==1.26.19  # Example version to avoid conflicts with dependencies",
+            "lxml_html_clean==0.4.4  # Latest published version",
+            "html_clean==0.0.4  # Latest published version",
+            "psutil==7.0.0  # Python 3.13-compatible wheel",
+            "zipp==3.19.1  # Pinning to avoid vulnerability",
+            "anyio==4.4.0  # Pinning to avoid vulnerability",
+            "getrails",
+            "h11>=0.16.0 # not directly required, pinned by Snyk to avoid a vulnerability"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "019f489c0f23629c703ae205a7f4f002043effa4",
+          "reference": "https://github.com/AnonCatalyst/Odinova/blob/main/requirements.txt"
+        }
+      ],
+      "existing_decision": "UI workflow reference; existing Qt desktop retained.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "kaifcodec/user-scanner",
+      "checked_at": "2026-09-26T07:23:34.732575+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1061,
+          "sha256": "5c7d50c901baf33a35a290c86474c771301b7bd5cccdec2f4da153ba470df6f7",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "40610305281bdf0e943b0c19c6c11b6b8927314b",
+          "reference": "https://github.com/kaifcodec/user-scanner/blob/main/LICENSE"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 1353,
+          "sha256": "cb01eb7d1d7444f0f491fb12355e9d0734b0d74661e1520b660c03fcbd09f17e",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "httpx[http2]>=0.27,<0.29",
+            "socksio>=1.0,<2",
+            "colorama>=0.4,<1",
+            "curl_cffi>=0.7,<1",
+            "rich>=13.0.0"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "fb4cd7c1362b0ec238f5004d88086bfd421bebda",
+          "reference": "https://github.com/kaifcodec/user-scanner/blob/main/pyproject.toml"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 76,
+          "sha256": "3c5e7158b3744b7e01a7f05ff2ee3812a353fa192cc917ae179a673170ba640b",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "httpx[http2]>=0.27,<0.29",
+            "socksio>=1.0,<2",
+            "colorama>=0.4,<1",
+            "curl_cffi>=0.7,<1"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "037f37db76ee7bdbc36af5cccab77ebdd5671335",
+          "reference": "https://github.com/kaifcodec/user-scanner/blob/main/requirements.txt"
+        }
+      ],
+      "existing_decision": "No automated person enrichment; existing explicit public-profile imports retained.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "Alfredredbird/tookie-osint",
+      "checked_at": "2026-09-26T07:23:35.629393+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1070,
+          "sha256": "ee389fc6275babb6a295b85695a9702b29efb9f3192f4138d2cccfedb020168a",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "49e781054ecba5ff5734419d2b7981511571e4db",
+          "reference": "https://github.com/Alfredredbird/tookie-osint/blob/main/LICENSE"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 61,
+          "sha256": "13c99bb8b53b9ec7b305bd0bf129cfebb785c98ffa06247376205962dce8cfb8",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "colorama",
+            "requests",
+            "argparse",
+            "selenium",
+            "webdriver-manager",
+            "flask"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "c057048e68fdb23f1d6771aea0fbdb3c9c189cd3",
+          "reference": "https://github.com/Alfredredbird/tookie-osint/blob/main/requirements.txt"
+        }
+      ],
+      "existing_decision": "No automatic cross-platform person profiling; false-positive evaluation required.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "idefasoft/Emora-Project",
+      "checked_at": "2026-09-26T07:23:35.913388+00:00",
+      "files": [],
+      "existing_decision": "Compare usability; no additional username scanner bundled.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    },
+    {
+      "repository": "0xSaikat/findme",
+      "checked_at": "2026-09-26T07:23:35.965387+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1075,
+          "sha256": "5338ee3c690a1240de601b4e9c019d34e44876b3c29b005e37b1538de7654ebd",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "e1a30d9d51837138f4f354d7d034aa1496ecac0c",
+          "reference": "https://github.com/0xSaikat/findme/blob/main/LICENSE"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 69,
+          "sha256": "472e7c20b60df72f7f020fc61f6c0265d879ec628a98daed25d624b12e5f071d",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "colorama>=0.4.4",
+            "requests>=2.25.1",
+            "jsonschema>=4.0.0",
+            "termcolor>=1.1.0"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "7bdb363c0b641bda5f30e364f19b98312edfc06a",
+          "reference": "https://github.com/0xSaikat/findme/blob/main/requirements.txt"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 2060,
+          "sha256": "2451748466cd3cf66a3de503808017d950a1ca28c60acfb4e9ccdbd06d0f9a5f",
+          "kind": "dependency manifest",
+          "direct_dependencies": [],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "0d595cfac3b6480a12ca428e9920af183e0b8681",
+          "reference": "https://github.com/0xSaikat/findme/blob/main/setup.py"
+        }
+      ],
+      "existing_decision": "Overlaps existing candidate/import workflows; runtime not integrated.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "C3n7ral051nt4g3ncy/HandleHawk",
+      "checked_at": "2026-09-26T07:23:36.199393+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1071,
+          "sha256": "68ad50763d3edeacdda0a24017f6ed8e13034dbe33794e4e4c04942b0a225a4e",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "0f86108c4a993e42a13c9ca11ec3c5aa91850790",
+          "reference": "https://github.com/C3n7ral051nt4g3ncy/HandleHawk/blob/master/LICENSE"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 53,
+          "sha256": "c4191d100181c17faf57a9a13895a106c832509b32cc130ef6fd5f68f57e4958",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "requests",
+            "beautifulsoup4",
+            "selenium",
+            "cloudscraper",
+            "bech32"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "a78f3d75563cca8b9c2ceff7572dbecb2b9cb7a6",
+          "reference": "https://github.com/C3n7ral051nt4g3ncy/HandleHawk/blob/master/requirements.txt"
+        }
+      ],
+      "existing_decision": "Overlaps profile search; accuracy and scope need review.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "N0rz3/GitSint",
+      "checked_at": "2026-09-26T07:23:36.528387+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/N0rz3/GitSint/blob/master/LICENSE"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 28,
+          "sha256": "3487def86238c916d59ab3bfe3edbbd82954008edab8fcc6a2f9904a82bb1337",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "httpx",
+            "bs4",
+            "argparse",
+            "rich"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "591127701c86f44637bf6fdb892bdde715cb3090",
+          "reference": "https://github.com/N0rz3/GitSint/blob/master/requirements.txt"
+        }
+      ],
+      "existing_decision": "Existing public GitHub source available; assess distinct export value.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "hueristiq/xurlfind3r",
+      "checked_at": "2026-09-26T07:23:37.141392+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1065,
+          "sha256": "d8e0572cbedd179642b10138aecc78b5c85882f02877b12a3703feaae58d6d55",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "e56910a59a51a67b0ae113803985d6cad2538df7",
+          "reference": "https://github.com/hueristiq/xurlfind3r/blob/main/LICENSE"
+        },
+        {
+          "path": "go.mod",
+          "bytes": 1225,
+          "sha256": "429387499014b5a173ae46f8efb5be9a39f30f32de7ba5e8b14d25ef25bcfdb3",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "dario.cat/mergo v1.0.2",
+            "github.com/hueristiq/hq-go-http v0.0.0-20251117031730-ab203c7ac13b",
+            "github.com/hueristiq/hq-go-limiter v0.0.0-20250515162639-b2464255e416",
+            "github.com/hueristiq/hq-go-logger v0.0.0-20251117052147-9f8200693f59",
+            "github.com/hueristiq/hq-go-url v0.0.0-20251117030909-afc6001dd8c9",
+            "github.com/logrusorgru/aurora/v4 v4.0.0",
+            "github.com/spf13/cast v1.10.0",
+            "github.com/spf13/pflag v1.0.10",
+            "github.com/spf13/viper v1.21.0",
+            "gopkg.in/yaml.v3 v3.0.1",
+            "github.com/fsnotify/fsnotify v1.9.0",
+            "github.com/go-viper/mapstructure/v2 v2.4.0",
+            "github.com/hueristiq/hq-go-errors v0.0.0-20251117025510-4e6c6664fd58",
+            "github.com/hueristiq/hq-go-retrier v0.0.0-20251117025327-cc4f0c41a7ed",
+            "github.com/pelletier/go-toml/v2 v2.2.4",
+            "github.com/sagikazarmark/locafero v0.12.0",
+            "github.com/spf13/afero v1.15.0",
+            "github.com/subosito/gotenv v1.6.0",
+            "go.yaml.in/yaml/v3 v3.0.4",
+            "golang.org/x/net v0.47.0",
+            "golang.org/x/sys v0.38.0",
+            "golang.org/x/text v0.31.0",
+            "gopkg.in/check.v1 v1.0.0-20190902080502-41f04d3bba15"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "5f7616c774bddfd383799d0e60b2b0a56a5f050c",
+          "reference": "https://github.com/hueristiq/xurlfind3r/blob/main/go.mod"
+        }
+      ],
+      "existing_decision": "Silent plain output importer implemented; JSONL and native execution are not supported.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "hueristiq/xsubfind3r",
+      "checked_at": "2026-09-26T07:23:37.189105+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1065,
+          "sha256": "d8e0572cbedd179642b10138aecc78b5c85882f02877b12a3703feaae58d6d55",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "e56910a59a51a67b0ae113803985d6cad2538df7",
+          "reference": "https://github.com/hueristiq/xsubfind3r/blob/main/LICENSE"
+        },
+        {
+          "path": "go.mod",
+          "bytes": 1237,
+          "sha256": "2cc095523b9acb549fc1e33f61f994a632dacc035764581a148c31d9070856c7",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "dario.cat/mergo v1.0.2",
+            "github.com/hueristiq/hq-go-http v0.0.0-20251117031730-ab203c7ac13b",
+            "github.com/hueristiq/hq-go-limiter v0.0.0-20250515162639-b2464255e416",
+            "github.com/hueristiq/hq-go-logger v0.0.0-20251117052147-9f8200693f59",
+            "github.com/logrusorgru/aurora/v4 v4.0.0",
+            "github.com/spf13/cast v1.10.0",
+            "github.com/spf13/pflag v1.0.10",
+            "github.com/spf13/viper v1.21.0",
+            "gopkg.in/yaml.v3 v3.0.1",
+            "github.com/fsnotify/fsnotify v1.9.0",
+            "github.com/go-viper/mapstructure/v2 v2.4.0",
+            "github.com/hueristiq/hq-go-errors v0.0.0-20251117025510-4e6c6664fd58",
+            "github.com/hueristiq/hq-go-retrier v0.0.0-20251117025327-cc4f0c41a7ed",
+            "github.com/hueristiq/hq-go-url v0.0.0-20251117030909-afc6001dd8c9",
+            "github.com/pelletier/go-toml/v2 v2.2.4",
+            "github.com/sagikazarmark/locafero v0.12.0",
+            "github.com/spf13/afero v1.15.0",
+            "github.com/subosito/gotenv v1.6.0",
+            "go.yaml.in/yaml/v3 v3.0.4",
+            "golang.org/x/net v0.47.0",
+            "golang.org/x/sys v0.38.0",
+            "golang.org/x/text v0.31.0",
+            "gopkg.in/check.v1 v1.0.0-20190902080502-41f04d3bba15"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "7ed8dfb40c7af325a38dd0fb9440136ea3f9136d",
+          "reference": "https://github.com/hueristiq/xsubfind3r/blob/main/go.mod"
+        }
+      ],
+      "existing_decision": "Silent plain output importer implemented; JSONL and native execution are not supported.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "OSINT-TECHNOLOGIES/dpulse",
+      "checked_at": "2026-09-26T07:23:37.441020+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1075,
+          "sha256": "17c4cfe1a430fae69b7ccf556e42912383c748da434c79296c74e51d3c1d432d",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "64a2679531e1ddc45c15a47605df41c13a7e9d60",
+          "reference": "https://github.com/OSINT-TECHNOLOGIES/dpulse/blob/main/LICENSE"
+        },
+        {
+          "path": "package.json",
+          "bytes": 189,
+          "sha256": "c049e8682739dab14b363b811449f406038f48b2fa05beed9bd22e3d231c55ec",
+          "kind": "dependency manifest",
+          "direct_dependencies": [],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "9545e0394afd467e1b18c14b6d4a461c6b1de1f5",
+          "reference": "https://github.com/OSINT-TECHNOLOGIES/dpulse/blob/main/package.json"
+        }
+      ],
+      "existing_decision": "Evaluate domain enrichment export without adding a second transport.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "mwakidenis/WebCheck-OSINT",
+      "checked_at": "2026-09-26T07:23:38.114375+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1098,
+          "sha256": "72237fbc4660671305c0a7e05686e53f33d8474f793c1defc84157e0262a1a09",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "bee7ddc03c90cc69d10685c0b361facccac675bf",
+          "reference": "https://github.com/mwakidenis/WebCheck-OSINT/blob/main/LICENSE"
+        },
+        {
+          "path": "package.json",
+          "bytes": 2336,
+          "sha256": "84e1e672f27638c7bb57455635d9434beab87c22be797f92dc6085d6bb33d61b",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "@astrojs/check: ^0.5.10",
+            "@astrojs/react: ^3.3.2",
+            "@emotion/react: ^11.11.4",
+            "@emotion/styled: ^11.11.5",
+            "@fortawesome/fontawesome-svg-core: ^6.5.2",
+            "@fortawesome/free-brands-svg-icons: ^6.5.2",
+            "@fortawesome/free-regular-svg-icons: ^6.5.2",
+            "@fortawesome/free-solid-svg-icons: ^6.5.2",
+            "@fortawesome/svelte-fontawesome: ^0.2.2",
+            "@types/react: ^18.3.1",
+            "@types/react-dom: ^18.3.0",
+            "astro: ^4.7.1",
+            "axios: ^1.4.8",
+            "cheerio: ^1.0.0-rc.12",
+            "chrome-aws-lambda: ^10.1.0",
+            "chromium: ^3.0.3",
+            "connect-history-api-fallback: ^2.0.0",
+            "cors: ^2.8.5",
+            "csv-parser: ^3.0.0",
+            "dotenv: ^16.4.5",
+            "express: ^4.19.2",
+            "express-rate-limit: ^7.2.0",
+            "framer-motion: ^11.2.6",
+            "got: ^14.2.1",
+            "pm2: ^5.3.1",
+            "psl: ^1.9.0",
+            "puppeteer: ^22.8.0",
+            "puppeteer-core: ^22.8.0",
+            "react: ^18.3.1",
+            "react-dom: ^18.3.1",
+            "react-masonry-css: ^1.0.16",
+            "react-router-dom: ^6.23.0",
+            "react-simple-maps: ^3.0.0",
+            "react-toastify: ^10.0.5",
+            "recharts: ^2.12.6",
+            "svelte: ^4.2.17",
+            "traceroute: ^1.0.0",
+            "typescript: ^5.4.5",
+            "unzipper: ^0.11.5",
+            "url-parse: ^1.5.10",
+            "wappalyzer: ^6.10.65",
+            "xml2js: ^0.6.2"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "bc68b4c80dbbcdff6a80466e6e876ec88b002d6e",
+          "reference": "https://github.com/mwakidenis/WebCheck-OSINT/blob/main/package.json"
+        }
+      ],
+      "existing_decision": "Website-analysis reference; upstream provenance and license need review before reuse.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "Spix0r/robofinder",
+      "checked_at": "2026-09-26T07:23:38.394080+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1063,
+          "sha256": "ba031d9ec09980e1a5835d235575ac905f844d4d405b13c50a2622bca482cd36",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "3aa23e9ad7b2526fcdffab913b4f4cec5a0264d1",
+          "reference": "https://github.com/Spix0r/robofinder/blob/main/LICENSE"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 1291,
+          "sha256": "b34242e6df08b82b2668288f3ea5709368d508b95cb1a6c5e3b8edadf3cd9be4",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "validators",
+            "requests>=2.28.0"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "1d55054d1374a695104676c4e54b08ca1ddaefd8",
+          "reference": "https://github.com/Spix0r/robofinder/blob/main/pyproject.toml"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 37,
+          "sha256": "64cc7227b29458f097e3699e48714ff9ba7e2fa77511218d63c443fcf63eea7d",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "validators",
+            "argparse",
+            "requests==2.32.3"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "f9dc0d2ef734bdc0b95fd3e0333442d2549319ad",
+          "reference": "https://github.com/Spix0r/robofinder/blob/main/requirements.txt"
+        }
+      ],
+      "existing_decision": "Historical robots paths could extend archive research; no native runner yet.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "StrawberryMaster/wayback-machine-downloader",
+      "checked_at": "2026-09-26T07:23:39.050342+00:00",
+      "files": [
+        {
+          "path": "Gemfile",
+          "bytes": 82,
+          "sha256": "64aa038a7e19e49d0756ebce42218d86724d3fd26498dc9fc7865560601fab16",
+          "kind": "dependency manifest",
+          "direct_dependencies": [],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "f98e1c7f61233179b71d59dfc45763cc38a89d37",
+          "reference": "https://github.com/StrawberryMaster/wayback-machine-downloader/blob/master/Gemfile"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1385,
+          "sha256": "a5807444be9d45061b6f81243dab32dbf86fea8b76fe229ed20db1f0f7446680",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "d5dc5b823c8ce1d60d23439cd05b77c9fd8525f4",
+          "reference": "https://github.com/StrawberryMaster/wayback-machine-downloader/blob/master/LICENSE"
+        }
+      ],
+      "existing_decision": "Evaluate archive import against original URL and capture-time requirements.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "DedSecInside/gotor",
+      "checked_at": "2026-09-26T07:23:39.057314+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/DedSecInside/gotor/blob/main/LICENSE"
+        },
+        {
+          "path": "go.mod",
+          "bytes": 140,
+          "sha256": "b5ef4fa87b66c61553662fe1ba023cc48263368f54639d9910e4d00ff935befb",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "golang.org/x/net v0.55.0",
+            "golang.org/x/sync v0.1.0",
+            "golang.org/x/time v0.13.0"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "50b4ccaae1057bd83cf5182d68109991fb06b6d9",
+          "reference": "https://github.com/DedSecInside/gotor/blob/main/go.mod"
+        }
+      ],
+      "existing_decision": "Evaluate crawler exports; retain framework scope/budgets and DNS protections.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "iudicium/pryingdeep",
+      "checked_at": "2026-09-26T07:23:39.697420+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/iudicium/pryingdeep/blob/main/LICENSE"
+        },
+        {
+          "path": "go.mod",
+          "bytes": 2757,
+          "sha256": "de0ee6953e6175a05bc8ce2865db46442654b3117f6956546627f730c4505e68",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "github.com/deckarep/golang-set/v2 v2.4.0",
+            "github.com/fatih/color v1.14.1",
+            "github.com/gocolly/colly/v2 v2.1.0",
+            "github.com/lib/pq v1.10.9",
+            "github.com/nyaruka/phonenumbers v1.1.8",
+            "github.com/spf13/cobra v1.7.0",
+            "github.com/spf13/pflag v1.0.5",
+            "github.com/spf13/viper v1.17.0",
+            "github.com/stretchr/testify v1.8.4",
+            "github.com/twmb/murmur3 v1.1.8",
+            "go.uber.org/zap v1.26.0",
+            "gopkg.in/yaml.v3 v3.0.1",
+            "gorm.io/driver/postgres v1.5.2",
+            "gorm.io/gorm v1.25.4",
+            "github.com/PuerkitoBio/goquery v1.5.1",
+            "github.com/andybalholm/cascadia v1.2.0",
+            "github.com/antchfx/htmlquery v1.2.3",
+            "github.com/antchfx/xmlquery v1.3.1",
+            "github.com/antchfx/xpath v1.1.10",
+            "github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc",
+            "github.com/fsnotify/fsnotify v1.6.0",
+            "github.com/gobwas/glob v0.2.3",
+            "github.com/golang/groupcache v0.0.0-20210331224755-41bb18bfe9da",
+            "github.com/golang/protobuf v1.5.3",
+            "github.com/hashicorp/hcl v1.0.0",
+            "github.com/inconshreveable/mousetrap v1.1.0",
+            "github.com/jackc/pgpassfile v1.0.0",
+            "github.com/jackc/pgservicefile v0.0.0-20221227161230-091c0ba34f0a",
+            "github.com/jackc/pgx/v5 v5.5.4",
+            "github.com/jackc/puddle/v2 v2.2.1",
+            "github.com/jinzhu/inflection v1.0.0",
+            "github.com/jinzhu/now v1.1.5",
+            "github.com/kennygrant/sanitize v1.2.4",
+            "github.com/magiconair/properties v1.8.7",
+            "github.com/mattn/go-colorable v0.1.13",
+            "github.com/mattn/go-isatty v0.0.17",
+            "github.com/mitchellh/mapstructure v1.5.0",
+            "github.com/pelletier/go-toml/v2 v2.1.0",
+            "github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2",
+            "github.com/rogpeppe/go-internal v1.11.0",
+            "github.com/sagikazarmark/locafero v0.3.0",
+            "github.com/sagikazarmark/slog-shim v0.1.0",
+            "github.com/saintfish/chardet v0.0.0-20120816061221-3af4cd4741ca",
+            "github.com/sourcegraph/conc v0.3.0",
+            "github.com/spf13/afero v1.10.0",
+            "github.com/spf13/cast v1.5.1",
+            "github.com/subosito/gotenv v1.6.0",
+            "github.com/temoto/robotstxt v1.1.1",
+            "go.uber.org/multierr v1.11.0",
+            "golang.org/x/crypto v0.17.0",
+            "golang.org/x/exp v0.0.0-20230905200255-921286631fa9",
+            "golang.org/x/net v0.17.0",
+            "golang.org/x/sync v0.3.0",
+            "golang.org/x/sys v0.15.0",
+            "golang.org/x/text v0.14.0",
+            "google.golang.org/appengine v1.6.7",
+            "google.golang.org/protobuf v1.33.0",
+            "gopkg.in/ini.v1 v1.67.0"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "69d035aefac305145100769121d81211c969050d",
+          "reference": "https://github.com/iudicium/pryingdeep/blob/main/go.mod"
+        }
+      ],
+      "existing_decision": "Tor crawling needs a separate deployment and access review; not installed.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "megadose/OnionSearch",
+      "checked_at": "2026-09-26T07:23:40.052138+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/megadose/OnionSearch/blob/master/LICENSE"
+        },
+        {
+          "path": "setup.py",
+          "bytes": 672,
+          "sha256": "f8e6a5705d9da85e4d98d691d529e0e2f609ab22e6d9aab52180f9c7bc2f467b",
+          "kind": "dependency manifest",
+          "direct_dependencies": [],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "ca07107562045d5c32bda01f5811e15139442d0d",
+          "reference": "https://github.com/megadose/OnionSearch/blob/master/setup.py"
+        }
+      ],
+      "existing_decision": "Onion search adapters require current compatibility and deployment review.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "franckferman/MetaDetective",
+      "checked_at": "2026-09-26T07:23:40.063061+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 34523,
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+          "reference": "https://github.com/franckferman/MetaDetective/blob/stable/LICENSE"
+        },
+        {
+          "path": "pyproject.toml",
+          "bytes": 957,
+          "sha256": "498bde9032b6a3ba1fd4f3e85800525331e4408f1e5b63ffa17e6531399dda57",
+          "kind": "dependency manifest",
+          "direct_dependencies": [],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "ccbf776f45102efce61ca2b7a307ed802afc27e3",
+          "reference": "https://github.com/franckferman/MetaDetective/blob/stable/pyproject.toml"
+        }
+      ],
+      "existing_decision": "Existing document/media extraction overlaps; inspect export and license before integration.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "s-r-e-e-r-a-j/WebExtractor",
+      "checked_at": "2026-09-26T07:23:40.625509+00:00",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1073,
+          "sha256": "d5c4d5f8f7243e4794994ba9ecde92d64afd4704b1e049467a585f66872a5aa8",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "94fc1b3bfa6f993ca8ed75ea7b7c3bd20a9e1912",
+          "reference": "https://github.com/s-r-e-e-r-a-j/WebExtractor/blob/main/LICENSE.md"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 24,
+          "sha256": "2c081c1999175987aca18adf80b955273f88cc96b4b188ace8b1991aaa971ca7",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "requests",
+            "beautifulsoup4"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "1190bd8f2e6530374aa5896e3fb7694da11f073b",
+          "reference": "https://github.com/s-r-e-e-r-a-j/WebExtractor/blob/main/requirements.txt"
+        }
+      ],
+      "existing_decision": "Existing scoped page extraction covers links and published contacts.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "1in9e/icp-domains",
+      "checked_at": "2026-09-26T07:23:41.047351+00:00",
+      "files": [
+        {
+          "path": "requirements.txt",
+          "bytes": 33,
+          "sha256": "6dfcbd90acd4a9d75243a20105c5f4ff1a2ca8d595dd578c1e015de3ac225a7d",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "opencv_python",
+            "requests==2.25.0"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "bb4448cf34eb887c7b2cf450f22bc303c1278304",
+          "reference": "https://github.com/1in9e/icp-domains/blob/main/requirements.txt"
+        }
+      ],
+      "existing_decision": "Older ICP endpoints require live validation and source-access review.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "megadose/facebook_totem",
+      "checked_at": "2026-09-26T07:23:41.063129+00:00",
+      "files": [
+        {
+          "path": "setup.py",
+          "bytes": 499,
+          "sha256": "eb90491253d567ff0f04bc2f04dd416da554d2c97876a4154ff42e5d0f7ea134",
+          "kind": "dependency manifest",
+          "direct_dependencies": [],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "685ded87dffd256e697d026830307a65e9acd15b",
+          "reference": "https://github.com/megadose/facebook_totem/blob/master/setup.py"
+        }
+      ],
+      "existing_decision": "Older platform adapter; current endpoint and access compatibility unverified.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "conflict-investigations/media-search-engine",
+      "checked_at": "2026-09-26T07:23:41.577931+00:00",
+      "files": [
+        {
+          "path": "setup.py",
+          "bytes": 605,
+          "sha256": "9b0bf68e79c3fdab0a31d83ac702d7fc117ca7c1a69a2228a8d941ce47c6c912",
+          "kind": "dependency manifest",
+          "direct_dependencies": [],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "24e514eade8166ab064f3ebcdaaf1571cb2ec188",
+          "reference": "https://github.com/conflict-investigations/media-search-engine/blob/master/setup.py"
+        }
+      ],
+      "existing_decision": "Evaluate published media-verification dataset imports and provenance.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "anonymousRAID/OSINT-Mapping-Tool",
+      "checked_at": "2026-09-26T07:23:41.670352+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/anonymousRAID/OSINT-Mapping-Tool/blob/main/LICENSE"
+        },
+        {
+          "path": "package.json",
+          "bytes": 589,
+          "sha256": "84ad8e6944224d4d7f45fab3df5514c5ab28083c0259d5fc1f7478cbe99493f5",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "@vis.gl/react-google-maps: ^1.8.3",
+            "@xyflow/react: ^12.3.5",
+            "leaflet: ^1.9.4",
+            "react: ^18.3.1",
+            "react-dom: ^18.3.1",
+            "react-leaflet: ^4.2.1"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "34fd2acdf621916cfd2e54e9e7c60f8831f6806b",
+          "reference": "https://github.com/anonymousRAID/OSINT-Mapping-Tool/blob/main/package.json"
+        }
+      ],
+      "existing_decision": "Research graph/map UI reference; no upstream runtime embedded.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "011-sam-110/Provenance",
+      "checked_at": "2026-09-26T07:23:41.748628+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 34523,
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+          "reference": "https://github.com/011-sam-110/Provenance/blob/main/LICENSE"
+        },
+        {
+          "path": "package.json",
+          "bytes": 1475,
+          "sha256": "77258aee63cae43f20e191bc2c4c0aaa349d7547c22a4b67b4c8288e568ad7b0",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "h3-js: ^4.4.0",
+            "hls.js: ^1.6.16",
+            "maplibre-gl: ^5.24.0",
+            "next: 15.5.24",
+            "posthog-js: ^1.428.1",
+            "react: 19.0.0",
+            "react-dom: 19.0.0",
+            "react-grid-layout: ^2.2.3",
+            "satellite.js: ^7.0.1",
+            "zod: 3.24.1"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "4402dcc09b5b3005ecc06c8c2cf286d073fa72ef",
+          "reference": "https://github.com/011-sam-110/Provenance/blob/main/package.json"
+        }
+      ],
+      "existing_decision": "Public-event display reference; feed licensing and freshness vary.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "tomsec8/IntelHub",
+      "checked_at": "2026-09-26T07:23:42.238922+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1063,
+          "sha256": "8966e00fe54fdb8c39c25a23acfb6063ae33e87a91590162c46195155b1083dd",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "5573984bd98118982c597dd614bac5aadb35ac07",
+          "reference": "https://github.com/tomsec8/IntelHub/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Research UX reference; browser extension is not installed or trusted automatically.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "osint-shifu/querytool",
+      "checked_at": "2026-09-26T07:23:42.640471+00:00",
+      "files": [
+        {
+          "path": "package.json",
+          "bytes": 375,
+          "sha256": "44098dc3824e8c937166c53bcbc4b19369c33d97084c097e7490d2412cdc882c",
+          "kind": "dependency manifest",
+          "direct_dependencies": [],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "120313ef68d51d9663fe14a11ee266231626f051",
+          "reference": "https://github.com/osintshifu/querytool/blob/master/package.json"
+        }
+      ],
+      "existing_decision": "Source filtering/query-building reference; deterministic playbooks implemented independently.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "humandecoded/twayback",
+      "checked_at": "2026-09-26T07:23:42.884175+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "kind": "license text",
+          "detected_families": [
+            "Apache-2.0"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "reference": "https://github.com/humandecoded/twayback/blob/main/LICENSE"
+        },
+        {
+          "path": "requirements.txt",
+          "bytes": 68,
+          "sha256": "1c1694d19c6b859ed637679a0d85d5b8239d228181ad7ac768c4e3db2ac2b88a",
+          "kind": "dependency manifest",
+          "direct_dependencies": [
+            "bs4",
+            "colorama",
+            "requests-futures",
+            "lxml",
+            "requests",
+            "playwright",
+            "tqdm",
+            "aiohttp"
+          ],
+          "dependencies_truncated": false,
+          "assessment": "Direct declaration inventory only; transitive resolution, vulnerabilities and native runtime are not audited",
+          "git_blob_sha": "eecfbc96ace5bfdeafc863c57595ca7cbd60c556",
+          "reference": "https://github.com/humandecoded/twayback/blob/main/requirements.txt"
+        }
+      ],
+      "existing_decision": "Legacy archive tool; requires maintenance and endpoint validation.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "rawfilejson/awesome-osint-arsenal",
+      "checked_at": "2026-09-26T07:23:43.069599+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1068,
+          "sha256": "3b2ced40139e26bd2218bbdc3dd074d0053afc239d8c2c182cc29e8a2a9a6638",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "be664e4447bd1839e3030a2f171275e75bfe8922",
+          "reference": "https://github.com/rawfilejson/awesome-osint-arsenal/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Tool discovery only; installer is not executed.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "apurvsinghgautam/dark-web-osint-tools",
+      "checked_at": "2026-09-26T07:23:43.264739+00:00",
+      "files": [],
+      "existing_decision": "Research directory; listed services have separate access requirements.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    },
+    {
+      "repository": "osintambition/Social-Media-OSINT-Tools-Collection",
+      "checked_at": "2026-09-26T07:23:43.561110+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/osintambition/Social-Media-OSINT-Tools-Collection/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Platform source directory; not a social-platform API.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "HowToFind-bot/osint-tools",
+      "checked_at": "2026-09-26T07:23:43.685049+00:00",
+      "files": [],
+      "existing_decision": "Source discovery by input type; listed projects require separate assessment.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    },
+    {
+      "repository": "OhShINT/ohshint.gitbook.io",
+      "checked_at": "2026-09-26T07:23:43.889932+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1183,
+          "sha256": "d817d814361ad9590903430a2c00d7a342b1b51b04c8a0f3f6591281a6f5fc6d",
+          "kind": "license text",
+          "detected_families": [],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "a24ac2c026e9a41434c66c51eb6d2380c0876fb9",
+          "reference": "https://github.com/OhShINT/ohshint.gitbook.io/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Research methodology and reference material.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "soxoj/osint-namecheckers-list",
+      "checked_at": "2026-09-26T07:23:43.970294+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1062,
+          "sha256": "caf1ac9a8e927b457ba7d7db6505575a341a2557a7de71ee6490c91e0d17af24",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "05e71a2a68e25b8decff96a193fba9cf77c4c098",
+          "reference": "https://github.com/soxoj/osint-namecheckers-list/blob/master/LICENSE"
+        }
+      ],
+      "existing_decision": "Tool comparison and limitations; no scanner added.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "soxoj/awesome-osint-mcp-servers",
+      "checked_at": "2026-09-26T07:23:44.219171+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1062,
+          "sha256": "030d9341a9aa6d30b1185f97af7dc534a2a2d224f6c05e49e5a5301c7665f9e4",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "3f8749689eee46b63beecc0aa605117192dbd5ae",
+          "reference": "https://github.com/soxoj/awesome-osint-mcp-servers/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "MCP discovery; no unreviewed server installation or execution.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "osintambition/Awesome-Browser-Extensions-for-OSINT",
+      "checked_at": "2026-09-26T07:23:44.479896+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/osintambition/Awesome-Browser-Extensions-for-OSINT/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Browser-tool discovery; extensions require separate permission review.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "AabyssZG/Open-Source-Information-Leakage",
+      "checked_at": "2026-09-26T07:23:44.583754+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/AabyssZG/Open-Source-Information-Leakage/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Public-code exposure audit reference.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "yogsec/One-Liner-OSINT",
+      "checked_at": "2026-09-26T07:23:44.855309+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1063,
+          "sha256": "73c222c711f85f29b1391a6aace37bf0bbaba56de196326ccf724ec6087c8dbe",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "6257b60760d108b83476888a17a197159aee7123",
+          "reference": "https://github.com/yogsec/One-Liner-OSINT/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Query reference; never execute arbitrary commands from this catalogue.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "HOPain/OSINT-Search-Tools",
+      "checked_at": "2026-09-26T07:23:45.178635+00:00",
+      "files": [],
+      "existing_decision": "Older search-launcher reference; links can become stale.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    },
+    {
+      "repository": "paulpogoda/OSINT-for-countries-V2.0",
+      "checked_at": "2026-09-26T07:23:45.222604+00:00",
+      "files": [],
+      "existing_decision": "Country-specific source directory; each source has independent terms.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    },
+    {
+      "repository": "paulpogoda/OSINT-CSE",
+      "checked_at": "2026-09-26T07:23:45.459604+00:00",
+      "files": [],
+      "existing_decision": "Specialist search-engine directory; availability varies.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    },
+    {
+      "repository": "NotLoBi/NotLoBi",
+      "checked_at": "2026-09-26T07:23:45.543604+00:00",
+      "files": [],
+      "existing_decision": "Research reference across OSINT disciplines.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    },
+    {
+      "repository": "osint-shifu/cyber-intelligence-toolkit",
+      "checked_at": "2026-09-26T07:23:45.549603+00:00",
+      "files": [],
+      "existing_decision": "Playbook and verification-method reference.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    },
+    {
+      "repository": "tegridydev/python-OSINT-notebook",
+      "checked_at": "2026-09-26T07:23:45.756607+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1066,
+          "sha256": "06325308ca08dff97a58316997aa127d87eb1a99cbd5334d7feb9f19b7952c46",
+          "kind": "license text",
+          "detected_families": [
+            "MIT"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "54819eab35cf4e4a3238ec723b2642e59ee9ab2d",
+          "reference": "https://github.com/tegridydev/python-OSINT-notebook/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Python research notes; examples require independent verification.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "Dimaslg/osintBOX",
+      "checked_at": "2026-09-26T07:23:45.840604+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "kind": "license text",
+          "detected_families": [
+            "GPL-family",
+            "AGPL-family"
+          ],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+          "reference": "https://github.com/Dimaslg/osintBOX/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Legacy Parrot setup script; no replacement of the Windows environment.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "CScorza/OSINTInvestigation",
+      "checked_at": "2026-09-26T07:23:45.851605+00:00",
+      "files": [],
+      "existing_decision": "Italian-language research-resource archive.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    },
+    {
+      "repository": "airborne-commando/OPSEC-OSINT-Tools",
+      "checked_at": "2026-09-26T07:23:46.141603+00:00",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1211,
+          "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+          "kind": "license text",
+          "detected_families": [],
+          "assessment": "License text retrieved; exact grant, exceptions and redistribution obligations require project-specific review",
+          "git_blob_sha": "fdddb29aa445bf3d6a5d843d6dd77e10a9f99657",
+          "reference": "https://github.com/airborne-commando/OPSEC-OSINT-Tools/blob/main/LICENSE"
+        }
+      ],
+      "existing_decision": "Operational practices and tool reference.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review."
+    },
+    {
+      "repository": "The-Osint-Toolbox/OSINT-Communities-Practitioners",
+      "checked_at": "2026-09-26T07:23:46.349604+00:00",
+      "files": [],
+      "existing_decision": "Investigator learning resources; not an executable integration.",
+      "execution": "No upstream code installed or executed",
+      "status": "root files reviewed",
+      "scope": "Root license and direct dependency declarations. Nested manifests, code paths and transitive packages remain outside this review. No recognized root license/dependency file found; absence is not permission to redistribute."
+    }
+  ]
+}

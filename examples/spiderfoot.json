@@ -1,0 +1,4 @@
+[
+  {"data":"www.example.org","event_type":"INTERNET_NAME","module":"sfp_crt","source_data":"example.org","false_positive":0,"last_seen":"2026-09-12 10:00:00","scan_name":"Synthetic export","scan_target":"example.org"},
+  {"data":"hello@example.org","event_type":"EMAILADDR","module":"sfp_spider","source_data":"https://example.org/contact","false_positive":0,"last_seen":"2026-09-12 10:01:00","scan_name":"Synthetic export","scan_target":"example.org"}
+]

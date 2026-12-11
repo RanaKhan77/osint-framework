@@ -1,0 +1,145 @@
+{
+  "format": "osint-labelled-imports-v1",
+  "name": "Synthetic import contract challenge v1",
+  "cases": [
+    {
+      "id": "url-boundary",
+      "tool": "gau",
+      "input_type": "domain",
+      "query": "example.org",
+      "content": "https://www.example.org/about\nhttps://example.org.evil.test/\nhttps://www.example.org/about\n",
+      "expected": [
+        {
+          "kind": "url",
+          "value": "https://www.example.org/about"
+        }
+      ]
+    },
+    {
+      "id": "archive-empty",
+      "tool": "waybackurls",
+      "input_type": "domain",
+      "query": "example.org",
+      "content": "https://unrelated.test/page\n",
+      "expected": []
+    },
+    {
+      "id": "url-credential-rejection",
+      "tool": "gau",
+      "input_type": "domain",
+      "query": "example.org",
+      "content": "https://user:password@example.org/private\n",
+      "expected": [],
+      "expect_rejection": true
+    },
+    {
+      "id": "domain-boundary",
+      "tool": "subfinder",
+      "input_type": "domain",
+      "query": "example.org",
+      "content": "{\"host\":\"a.example.org\",\"input\":\"example.org\",\"source\":\"fixture\"}\n{\"host\":\"example.org.evil.test\"}\n",
+      "expected": [
+        {
+          "kind": "domain",
+          "value": "a.example.org"
+        }
+      ]
+    },
+    {
+      "id": "domain-scope-mismatch",
+      "tool": "subfinder",
+      "input_type": "domain",
+      "query": "example.org",
+      "content": "{\"host\":\"a.example.org\",\"input\":\"other.test\"}\n",
+      "expected": [],
+      "expect_rejection": true
+    },
+    {
+      "id": "username-negative-control",
+      "tool": "sherlock",
+      "input_type": "username",
+      "query": "demo_user",
+      "content": "username,name,url_main,url_user,exists,http_status,response_time_s\ndemo_user,Example,https://example.org,https://example.org/demo_user,Claimed,200,0.1\ndemo_user,Absent,https://example.net,https://example.net/demo_user,Available,404,0.1\n",
+      "expected": [
+        {
+          "kind": "profile",
+          "value": "https://example.org/demo_user"
+        }
+      ]
+    },
+    {
+      "id": "hostname-ip",
+      "tool": "recon_ng",
+      "input_type": "domain",
+      "query": "example.org",
+      "content": "host,ip_address,module\na.example.org,192.0.2.1,fixture\nother.test,192.0.2.2,fixture\n",
+      "expected": [
+        {
+          "kind": "domain",
+          "value": "a.example.org"
+        },
+        {
+          "kind": "ip",
+          "value": "192.0.2.1"
+        }
+      ]
+    },
+    {
+      "id": "photon-sensitive-exclusion",
+      "tool": "photon",
+      "input_type": "domain",
+      "query": "example.org",
+      "content": "{\"internal\":[\"https://example.org/contact\",\"https://other.test/\"],\"keys\":[\"synthetic-excluded\"],\"subdomains\":[\"www.example.org\"]}",
+      "expected": [
+        {
+          "kind": "url",
+          "value": "https://example.org/contact"
+        },
+        {
+          "kind": "domain",
+          "value": "www.example.org"
+        }
+      ]
+    },
+    {
+      "id": "public-profile-explicit-claims",
+      "tool": "public_profile",
+      "query": "https://example.org/profiles/demo",
+      "input_type": "url",
+      "content": "{\"schema_version\": \"public-profile-v1\", \"profile_url\": \"https://example.org/profiles/demo\", \"source_url\": \"https://example.org/profiles/demo\", \"observed_at\": \"2026-01-01T00:00:00Z\", \"collection_basis\": \"Invented synthetic example for offline testing; no website was queried\", \"visibility\": \"subject_provided\", \"claims\": [{\"type\": \"name\", \"value\": \"Synthetic Example\", \"excerpt\": \"Fictional profile: Synthetic Example\"}, {\"type\": \"email\", \"value\": \"hello@example.org\", \"excerpt\": \"Fictional contact: hello@example.org\"}, {\"type\": \"profile\", \"value\": \"https://example.org/profiles/second-demo\", \"excerpt\": \"Fictional linked profile: https://example.org/profiles/second-demo\"}]}",
+      "expected": [
+        {
+          "kind": "name",
+          "value": "Synthetic Example"
+        },
+        {
+          "kind": "email",
+          "value": "hello@example.org"
+        },
+        {
+          "kind": "profile",
+          "value": "https://example.org/profiles/second-demo"
+        }
+      ],
+      "expect_rejection": false
+    },
+    {
+      "id": "public-profile-wrong-subject",
+      "tool": "public_profile",
+      "query": "https://example.org/profiles/demo",
+      "input_type": "url",
+      "content": "{\"schema_version\": \"public-profile-v1\", \"profile_url\": \"https://example.org/other\", \"source_url\": \"https://example.org/profiles/demo\", \"observed_at\": \"2026-01-01T00:00:00Z\", \"collection_basis\": \"Invented synthetic example for offline testing; no website was queried\", \"visibility\": \"subject_provided\", \"claims\": [{\"type\": \"name\", \"value\": \"Synthetic Example\", \"excerpt\": \"Fictional profile: Synthetic Example\"}, {\"type\": \"email\", \"value\": \"hello@example.org\", \"excerpt\": \"Fictional contact: hello@example.org\"}, {\"type\": \"profile\", \"value\": \"https://example.org/profiles/second-demo\", \"excerpt\": \"Fictional linked profile: https://example.org/profiles/second-demo\"}]}",
+      "expected": [],
+      "expect_rejection": true
+    },
+    {
+      "id": "public-profile-private-rejected",
+      "tool": "public_profile",
+      "query": "https://example.org/profiles/demo",
+      "input_type": "url",
+      "content": "{\"schema_version\": \"public-profile-v1\", \"profile_url\": \"https://example.org/profiles/demo\", \"source_url\": \"https://example.org/profiles/demo\", \"observed_at\": \"2026-01-01T00:00:00Z\", \"collection_basis\": \"Invented synthetic example for offline testing; no website was queried\", \"visibility\": \"private\", \"claims\": [{\"type\": \"name\", \"value\": \"Synthetic Example\", \"excerpt\": \"Fictional profile: Synthetic Example\"}, {\"type\": \"email\", \"value\": \"hello@example.org\", \"excerpt\": \"Fictional contact: hello@example.org\"}, {\"type\": \"profile\", \"value\": \"https://example.org/profiles/second-demo\", \"excerpt\": \"Fictional linked profile: https://example.org/profiles/second-demo\"}]}",
+      "expected": [],
+      "expect_rejection": true
+    }
+  ]
+}

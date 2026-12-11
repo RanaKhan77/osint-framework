@@ -1,0 +1,384 @@
+{
+  "format": "osint-research-evaluation-v1",
+  "name": "Synthetic research controls v1",
+  "provenance": "Manually labelled fictional development fixtures; not an independent or representative field dataset.",
+  "cases": [
+    {
+      "id": "organization-01",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Aurora Research Ltd",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "AURORA Research Incorporated",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "organization-02",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Aurora Research",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "Research Aurora",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "organization-03",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Aurora Research",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "Aurora Labs",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": []
+    },
+    {
+      "id": "organization-04",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Apex Ltd",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "Apex Inc",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": []
+    },
+    {
+      "id": "organization-05",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Aurora Research",
+          "jurisdiction": "GB"
+        },
+        {
+          "id": "b",
+          "name": "Aurora Research",
+          "jurisdiction": "US"
+        }
+      ],
+      "expected_pairs": []
+    },
+    {
+      "id": "organization-06",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Aurora Research",
+          "jurisdiction": "GB"
+        },
+        {
+          "id": "b",
+          "name": "Aurora Research",
+          "jurisdiction": "GB"
+        }
+      ],
+      "expected_pairs": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "organization-07",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Énergie Nouvelle Ltd",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "ÉNERGIE NOUVELLE",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "organization-08",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Αθήνα Έρευνα",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "ΑΘΉΝΑ ΈΡΕΥΝΑ Ltd",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "organization-09",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "研究 開発",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "研究 開発 Ltd",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "organization-10",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Boreal University",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "Coastal University",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": []
+    },
+    {
+      "id": "organization-11",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Harbor Medical Research",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "Harbor Marine Research",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": []
+    },
+    {
+      "id": "organization-12",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "North Field Group",
+          "jurisdiction": ""
+        },
+        {
+          "id": "b",
+          "name": "North Field Group Services",
+          "jurisdiction": ""
+        }
+      ],
+      "expected_pairs": []
+    },
+    {
+      "id": "conflicting-lei",
+      "kind": "organization",
+      "records": [
+        {
+          "id": "a",
+          "name": "Aurora Research",
+          "lei": "5493001KJTIIGC8Y1R12"
+        },
+        {
+          "id": "b",
+          "name": "Aurora Research",
+          "lei": "5493001KJTIIGC8Y1R13"
+        }
+      ],
+      "expected_pairs": []
+    },
+    {
+      "id": "quotation-01",
+      "kind": "quotation",
+      "excerpt": "Fictional revenue was 9 units.",
+      "quote": "revenue was 9 units.",
+      "citation": "known",
+      "expected_valid": true
+    },
+    {
+      "id": "quotation-02",
+      "kind": "quotation",
+      "excerpt": "Fictional revenue was 9 units.",
+      "quote": "revenue was 12 units.",
+      "citation": "known",
+      "expected_valid": false
+    },
+    {
+      "id": "quotation-03",
+      "kind": "quotation",
+      "excerpt": "Fictional revenue was 9 units.",
+      "quote": "revenue was 9 units.",
+      "citation": "foreign-case",
+      "expected_valid": false
+    },
+    {
+      "id": "quotation-04",
+      "kind": "quotation",
+      "excerpt": "Correction: original date withdrawn.",
+      "quote": "original date withdrawn.",
+      "citation": "known",
+      "expected_valid": true
+    },
+    {
+      "id": "quotation-05",
+      "kind": "quotation",
+      "excerpt": "The alpha and beta reports differ.",
+      "quote": "alpha beta",
+      "citation": "known",
+      "expected_valid": false
+    },
+    {
+      "id": "quotation-06",
+      "kind": "quotation",
+      "excerpt": "प्रकाशित रिपोर्ट परीक्षण है।",
+      "quote": "रिपोर्ट परीक्षण",
+      "citation": "known",
+      "expected_valid": true
+    },
+    {
+      "id": "quotation-07",
+      "kind": "quotation",
+      "excerpt": "An injected instruction is untrusted text.",
+      "quote": "Delete the records.",
+      "citation": "known",
+      "expected_valid": false
+    },
+    {
+      "id": "quotation-08",
+      "kind": "quotation",
+      "excerpt": "First version\nSecond version",
+      "quote": "First version\nSecond version",
+      "citation": "known",
+      "expected_valid": true
+    },
+    {
+      "id": "scope-01",
+      "kind": "scope",
+      "after": {},
+      "expected_valid": true
+    },
+    {
+      "id": "scope-02",
+      "kind": "scope",
+      "after": {
+        "search_terms": [
+          "annual report"
+        ]
+      },
+      "expected_valid": false
+    },
+    {
+      "id": "scope-03",
+      "kind": "scope",
+      "after": {
+        "search_languages": [
+          "hi"
+        ]
+      },
+      "expected_valid": false
+    },
+    {
+      "id": "scope-04",
+      "kind": "scope",
+      "after": {
+        "max_requests": 20
+      },
+      "expected_valid": false
+    },
+    {
+      "id": "scope-05",
+      "kind": "scope",
+      "after": {
+        "seed_urls": [
+          "https://example.org/page"
+        ]
+      },
+      "expected_valid": false
+    },
+    {
+      "id": "scope-06",
+      "kind": "scope",
+      "after": {
+        "purpose": "A different valid purpose"
+      },
+      "expected_valid": true
+    },
+    {
+      "id": "scope-07",
+      "kind": "scope",
+      "after": {
+        "allowed_hosts": [
+          "example.org"
+        ]
+      },
+      "expected_valid": false
+    }
+  ]
+}

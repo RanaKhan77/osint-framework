@@ -1,0 +1,8 @@
+# Configure DNS, exact OSINT_TRUSTED_HOSTS and firewall before public deployment.
+# Caddy runs on the host and obtains/renews TLS certificates for your domain.
+osint.example.org {
+    request_body {
+        max_size 64KB
+    }
+    reverse_proxy 127.0.0.1:8765
+}

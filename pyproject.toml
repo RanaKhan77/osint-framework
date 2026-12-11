@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "osint-correlation-framework"
+version = "0.14.0"
+description = "Evidence-first OSINT collection, tool interoperability, and conservative correlation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["httpx>=0.28,<0.29", "pydantic>=2.10,<3", "networkx>=3.4,<4", "typer>=0.15,<1", "rich>=13.9,<16", "beautifulsoup4>=4.13,<5", "phonenumbers>=9,<10"]
+
+[project.optional-dependencies]
+desktop = ["PySide6>=6.8,<7", "keyring>=25,<26"]
+crawler = ["scrapy>=2.13,<3"]
+extraction = ["scrapling>=0.4.15,<0.5", "trafilatura>=2.2,<3"]
+browser = ["playwright>=1.58,<2"]
+exchange = ["stix2>=3,<4"]
+documents = ["pypdf>=5,<7", "python-docx>=1.1,<2", "Pillow>=11,<13", "pytesseract>=0.3,<0.4"]
+media = ["imageio-ffmpeg>=0.6,<1", "Pillow>=11,<13"]
+security = ["cryptography>=44,<51"]
+team = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "PyJWT[crypto]>=2.10,<3"]
+postgres = ["psycopg[binary]>=3.2,<4"]
+evidence = ["warcio>=1.7,<2"]
+opencti = ["pycti>=7.260904,<8", "stix2>=3,<4"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.11,<1", "build>=1.2,<2"]
+
+[project.urls]
+Homepage = "https://github.com/nimeshupadhyay12/osint-framework"
+Repository = "https://github.com/nimeshupadhyay12/osint-framework"
+Issues = "https://github.com/nimeshupadhyay12/osint-framework/issues"
+Changelog = "https://github.com/nimeshupadhyay12/osint-framework/blob/main/CHANGELOG.md"
+
+[project.scripts]
+osint = "osint_framework.cli:app"
+
+[project.gui-scripts]
+osint-desktop = "osint_framework.desktop:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/osint_framework"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/docs", "/examples", "/scripts", "/.github", "/deploy", "/Dockerfile", "/.dockerignore", "/pyproject.toml", "/README.md", "/LICENSE", "/LEGAL.md", "/ETHICS.md", "/SECURITY.md", "/CONTRIBUTING.md", "/CHANGELOG.md", "/.env.example", "/.gitignore", "/osint.ps1", "/Launch OSINT.cmd", "/Start Personal Test.cmd", "/Start Local Assistant.cmd", "/Setup OSINT.cmd", "/requirements-dev.lock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

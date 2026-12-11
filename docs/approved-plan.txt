@@ -1,0 +1,89 @@
+The right target is a professional investigation platform with a “JARVIS-style” interface: conversational control, visible research progress, connected evidence, and clear explanations. Its strength should come from finding relevant evidence and checking it rigorously.
+I researched Bellingcat’s toolkit, OCCRP Aleph, OpenCTI, the Berkeley Protocol, Webrecorder, and OWASP guidance. They suggest several concrete improvements beyond the previous plan. This remains a proposal; I have not changed the application.
+The scope remains public-source investigations, organizational research, and consent-based exposure audits. Government use also requires deployment-specific security assessment and access arrangements; we cannot establish that readiness from feature count alone.
+1. Create an investigation workspace with a conversational command centre
+   You could enter:
+   “Research this organization’s public web presence, find historical changes, compare the supporting documents, and explain unresolved connections.”
+   
+   The application translates this into an editable investigation plan showing questions, sources, scope, expected access, and resource limits.
+   The interface would combine:
+   - A command bar for questions and actions.
+   - A research board showing completed and unanswered questions.
+   - Searchable findings with source previews.
+   - Connected graph, timeline, and optional map views.
+   - An assistant panel that explains findings and suggests next steps.
+   Optional voice input comes later, after the keyboard workflow works well. Every action remains visible and cancellable.
+2. Build a research engine that pursues questions systematically
+   Give each investigation a structured cycle:
+   Question → source selection → collection → verification → competing explanations → next question → assessment
+   Add research skills for multilingual searches, terminology variations, historical comparisons, citation tracing, and finding original publications.
+   Follow-ups should prioritize their expected contribution: resolving a contradiction, locating an original document, or confirming an organizational relationship. Repeated searches producing duplicates should reduce priority.
+   Stop conditions include exhausted relevant sources, insufficient access, budget limits, and diminishing useful results.
+3. Create specialist research workspaces
+   Workspace	Proposed depth
+   Organizations and public records	Official publications, corporate filings where accessible, procurement, documented partnerships, and ownership claims with citations
+   Internet infrastructure	Domains, DNS, certificates, registration history where available, archives, and public scan records
+   Public web and profiles	Explicitly published information, source context, historical changes, and consented exposure audits
+   Documents	OCR, tables, metadata, references, version comparison, and cross-document search
+   Media verification	Metadata, duplicate detection, keyframe extraction, source tracing, and analyst-reviewed geographic context
+   Events and narratives	Chronology, earliest available sources, repeated claims, independent corroboration, and contradictions
+   
+   
+   These share one evidence system rather than producing disconnected reports. Aleph’s document ingestion and structured cross-referencing offer useful architectural precedents. Aleph documentation
+4. Make source coverage an explicit research capability
+   Introduce a searchable source catalogue organized by question, geography, language, data type, cost, and access requirements.
+   Each source should show:
+   - What it can answer.
+   - What it cannot establish.
+   - Whether access is ready.
+   - Its last successful check.
+   - Known limitations and expected freshness.
+   - Available alternatives.
+   This addresses your earlier experience: a phone lookup must clearly distinguish offline numbering information from actual web research.
+   Bellingcat’s toolkit explicitly documents tool use cases, requirements, and limitations; that is a useful model for this catalogue. Bellingcat toolkit approach
+5. Upgrade collection into a reliable evidence pipeline
+   Extend the existing scraping components with persistent queues, resumable jobs, caching, duplicate suppression, provider-specific pacing, bounded pagination, and controlled browser rendering.
+   Preserve the collected content alongside extraction results. Add an optional archive workflow using portable WARC/WACZ evidence, with offline replay where capture quality permits. Webrecorder already provides portable archives and replay capabilities worth evaluating before building our own. Browsertrix documentation
+   Add collector health checks so broken selectors, empty responses, changed formats, and rate limits appear as collection problems rather than “nothing found.”
+   Public APIs and documented access methods take priority. No access-control or CAPTCHA bypass is included.
+6. Build an evidence graph that can explain every connection
+   Represent separately:
+   - Entities: organizations, domains, documents, events, and appropriately scoped identifiers.
+   - Observations: what a source actually contains.
+   - Claims: what that observation supports.
+   - Assessments: what an analyst concludes.
+   Every relationship should open its supporting excerpt, source, dates, collection method, and review history.
+   Add contradiction tracking, reversible merges, temporal relationships, and source-dependency detection. Ten websites copying one article should not count as ten independent confirmations.
+   Keep source reliability separate from confidence in a particular claim, following the distinction documented by OpenCTI. Neither becomes an invented probability that two identifiers belong to the same person. OpenCTI reliability and confidence
+7. Make the assistant accountable to the evidence
+   Provide distinct assistant functions for planning, extraction, comparison, verification, and report drafting. These can share one model; separate agents are optional architecture, not a requirement.
+   The assistant must:
+   - Cite evidence behind factual statements.
+   - Distinguish quotation, observation, and inference.
+   - Say when evidence is insufficient.
+   - Search for counterevidence when assessing a claim.
+   - Preview scope expansion.
+   - Operate through constrained tools rather than unrestricted shell commands.
+   - Keep credentials and unrelated cases outside its context.
+   Local-model support can keep analysis on the workstation. Cloud analysis remains explicit. Protection against malicious instructions embedded in retrieved pages is part of the design. OWASP guidance
+8. Support professional review and evidence handling
+   Add research notebooks, peer review, source annotations, redacted exports, assessment versions, and a record of how conclusions changed.
+   Reports should contain the investigation question, method, findings, supporting evidence, competing explanations, coverage gaps, and unresolved questions.
+   Preservation and verification should follow documented procedures informed by the Berkeley Protocol. Hashes help detect changes; they do not prove that a source’s claims are true or automatically make evidence admissible. Berkeley Protocol
+9. Evaluate all 50 repositories without inflating capability claims
+   Produce an assessment for every repository, including licensing, maintenance, dependencies, supported outputs, accuracy risks, and overlap.
+   Integrate useful capabilities through native connectors, reviewed external tools, or tested import adapters. Resource collections become searchable references and playbook material.
+   Start with complementary discovery, archive, metadata, and analysis capabilities. Several overlapping username scanners should not displace missing evidence preservation or verification features.
+   Every integration must demonstrate a working example and failure handling before appearing as Ready.
+10. Separate a working desktop release from professional deployment readiness
+   Preserve the Python engine and existing cases. Introduce clear internal interfaces for collection, evidence storage, research planning, and presentation.
+   Keep a lightweight desktop configuration. Make team infrastructure optional, with case permissions, authenticated workers, encryption, secret storage, audit export, retention controls, and tested backup recovery.
+   Before a professional deployment claim, require representative accuracy evaluation, sustained-load tests, deployment threat modelling, and independent security review. Existing unverified PostgreSQL and external identity-provider paths must be tested in real deployments.
+The delivery sequence would be:
+Milestone	Reviewable result	Completion gate
+1. Baseline and design	Current capability audit, 50-repository matrix, screen prototype, benchmark specification	Existing functionality and gaps documented
+2. Usable investigation flow	Command centre, guided plans, source coverage, understandable progress	New user completes a demonstration unaided
+3. Reliable collection	Queues, extraction, archives, connector diagnostics	Failure, cancellation, and recovery tests pass
+4. Research and verification	Evidence graph, contradictions, timelines, bounded follow-ups	Labelled cases measure false associations and missed evidence
+5. Assistant and reporting	Cited answers, reviewed assessments, reproducible exports	Unsupported claims and broken citations are detected
+6. Professional pilot	Hardened team deployment, recovery drills, security review package	Deployment-specific acceptance criteria pass

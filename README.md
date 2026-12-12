@@ -103,19 +103,19 @@ Each collection writes a separate run directory under `reports/`. Reports contai
 
 ## Architecture at a glance
 
-![Runtime architecture](docs/images/architecture.svg)
+![Runtime architecture](https://raw.githubusercontent.com/nimeshupadhyay12/osint-framework/main/docs/images/architecture.svg)
 
-The framework separates interfaces, guardrails, collection adapters, and evidence/state. Collection is bounded, source failures are isolated, and every observation keeps its provenance. See [architecture](docs/architecture.md) for the full data flow and trust boundaries.
+The framework separates interfaces, guardrails, collection adapters, and evidence/state. Collection is bounded, source failures are isolated, and every observation keeps its provenance. See [architecture](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/architecture.md) for the full data flow and trust boundaries.
 
 ## Documentation
 
-- [Quickstart](docs/quickstart.md)
-- [Architecture](docs/architecture.md)
-- [FAQ](docs/faq.md)
-- [Roadmap](docs/roadmap.md)
+- [Quickstart](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/quickstart.md)
+- [Architecture](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/architecture.md)
+- [FAQ](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/faq.md)
+- [Roadmap](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/roadmap.md)
 - [Full documentation](https://nimeshupadhyay12.github.io/osint-framework/)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
+- [Contributing](https://github.com/nimeshupadhyay12/osint-framework/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/nimeshupadhyay12/osint-framework/blob/main/SECURITY.md)
 
 ## Implemented sources
 

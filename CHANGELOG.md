@@ -5,6 +5,7 @@
 - Fix the CI test job to install the optional security, team, evidence, extraction, exchange, and document dependencies.
 - Document the upstream `orjson` 3.13.0 advisories and track the temporary audit exception in issue #1.
 - Add screenshots, contribution guidance, issue templates, citation metadata, and a documentation index.
+- Add an architecture overview, FAQ, roadmap, and a current quickstart.
 - No runtime behavior changes.
 
 ## 0.14.0 — 2026-09-29

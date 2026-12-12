@@ -101,6 +101,22 @@ In the delivered local Windows folder, the virtual environment is already instal
 
 Each collection writes a separate run directory under `reports/`. Reports contain full evidence and may contain personal data. The SQLite audit stores the purpose, query type and SHA-256 fingerprint, source statuses, and run IDs. Audit and pacing state defaults to `.osint-state/` in the current directory; use a common `--state PATH` across invocations that should share limits.
 
+## Architecture at a glance
+
+![Runtime architecture](docs/images/architecture.svg)
+
+The framework separates interfaces, guardrails, collection adapters, and evidence/state. Collection is bounded, source failures are isolated, and every observation keeps its provenance. See [architecture](docs/architecture.md) for the full data flow and trust boundaries.
+
+## Documentation
+
+- [Quickstart](docs/quickstart.md)
+- [Architecture](docs/architecture.md)
+- [FAQ](docs/faq.md)
+- [Roadmap](docs/roadmap.md)
+- [Full documentation](https://nimeshupadhyay12.github.io/osint-framework/)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+
 ## Implemented sources
 
 | Name | Input | Collection | Access |

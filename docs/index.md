@@ -4,7 +4,10 @@ Evidence-first OSINT collection, tool interoperability, and conservative correla
 
 ## Start here
 
-- [Quickstart](quickstart-v06.md)
+- [Quickstart](quickstart.md)
+- [Architecture](architecture.md)
+- [FAQ](faq.md)
+- [Roadmap](roadmap.md)
 - [Current release guide](release-v014.md)
 - [Project specification](project-spec.md)
 - [Source catalogue](sources.md)
@@ -31,6 +34,7 @@ Evidence-first OSINT collection, tool interoperability, and conservative correla
 - [v0.8](release-v08.md)
 - [v0.7](release-v07.md)
 - [v0.6](release-v06.md)
+- [v0.6 quickstart](quickstart-v06.md)
 - [v0.5](release-v05.md)
 
 ## Repository

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">OSINT Correlation Framework runtime architecture</title>
+  <desc id="archDesc">Layered diagram showing interfaces, guardrails and orchestration, collection adapters, and evidence and state, with an audit path from the engine to the policy log.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#31506b"/>
+    </marker>
+    <marker id="arrowDashed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b26a00"/>
+    </marker>
+    <style>
+      .bg { fill: #f6f9fc; }
+      .title { font: 700 24px 'Segoe UI', Arial, sans-serif; fill: #0d2137; }
+      .subtitle { font: 400 13px 'Segoe UI', Arial, sans-serif; fill: #52677b; }
+      .band { font: 700 11px 'Segoe UI', Arial, sans-serif; fill: #6b7f93; letter-spacing: 1.4px; }
+      .box { fill: #ffffff; stroke: #cddae6; stroke-width: 1.5; }
+      .accent { fill: #eef7f5; stroke: #73c9b8; }
+      .warn { fill: #fff8ec; stroke: #e8bf7a; }
+      .h { font: 600 15px 'Segoe UI', Arial, sans-serif; fill: #102a43; }
+      .t { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #4b6176; }
+      .small { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #6b7f93; }
+      .flow { stroke: #31506b; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .audit { stroke: #b26a00; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrowDashed); }
+      .bus { stroke: #9fb2c4; stroke-width: 1.4; fill: none; }
+      .rule { stroke: #e3edf5; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="720" rx="16"/>
+  <text class="title" x="40" y="44">OSINT Correlation Framework — runtime architecture</text>
+  <text class="subtitle" x="40" y="68">Local-first collection, exact correlation, and reproducible evidence outputs (v0.14.x)</text>
+
+  <line class="rule" x1="40" y1="86" x2="1160" y2="86"/>
+
+  <text class="band" x="40" y="106">INTERFACES</text>
+  <text class="band" x="40" y="226">GUARDRAILS &amp; ORCHESTRATION</text>
+  <text class="band" x="40" y="376">COLLECTION ADAPTERS</text>
+  <text class="band" x="40" y="526">EVIDENCE &amp; STATE</text>
+
+  <rect class="box" x="40" y="116" width="280" height="64" rx="10"/>
+  <text class="h" x="60" y="144">CLI (Typer)</text>
+  <text class="t" x="60" y="164">osint run · demo · cases · doctor</text>
+
+  <rect class="box" x="340" y="116" width="280" height="64" rx="10"/>
+  <text class="h" x="360" y="144">Desktop (PySide6)</text>
+  <text class="t" x="360" y="164">workbench · phone · local reports</text>
+
+  <rect class="box" x="640" y="116" width="300" height="64" rx="10"/>
+  <text class="h" x="660" y="144">Team API (loopback, optional)</text>
+  <text class="t" x="660" y="164">roles · case access · OIDC binding</text>
+
+  <rect class="box" x="40" y="240" width="280" height="90" rx="10"/>
+  <text class="h" x="60" y="268">Policy, consent &amp; audit</text>
+  <text class="t" x="60" y="288">purpose + --authorized</text>
+  <text class="t" x="60" y="306">hash-chained event log</text>
+
+  <rect class="box accent" x="340" y="240" width="300" height="90" rx="10"/>
+  <text class="h" x="360" y="268">Engine</text>
+  <text class="t" x="360" y="288">4-way concurrency · 240s/source</text>
+  <text class="t" x="360" y="306">request budget · isolated failures</text>
+
+  <rect class="box" x="660" y="240" width="280" height="90" rx="10"/>
+  <text class="h" x="680" y="268">Source registry</text>
+  <text class="t" x="680" y="288">built-ins · free sources</text>
+  <text class="t" x="680" y="306">opt-in plugins</text>
+
+  <path class="flow" d="M180 180 V240"/>
+  <path class="flow" d="M480 180 V240"/>
+  <path class="flow" d="M790 180 V200 H640 V240"/>
+  <line class="flow" x1="320" y1="285" x2="340" y2="285"/>
+  <line class="flow" x1="640" y1="285" x2="660" y2="285" marker-start="url(#arrow)"/>
+  <path class="audit" d="M340 320 H320"/>
+
+  <path class="bus" d="M800 330 V360"/>
+  <path class="bus" d="M145 360 H835"/>
+  <path class="flow" d="M145 360 V382"/>
+  <path class="flow" d="M375 360 V382"/>
+  <path class="flow" d="M605 360 V382"/>
+  <path class="flow" d="M835 360 V382"/>
+
+  <rect class="box" x="40" y="382" width="210" height="86" rx="10"/>
+  <text class="h" x="60" y="410">Native APIs</text>
+  <text class="t" x="60" y="430">GitHub · DNS · RDAP</text>
+  <text class="t" x="60" y="448">crt.sh · HIBP · VirusTotal</text>
+
+  <rect class="box" x="270" y="382" width="210" height="86" rx="10"/>
+  <text class="h" x="290" y="410">Free &amp; discovery</text>
+  <text class="t" x="290" y="430">Wayback · Wikidata</text>
+  <text class="t" x="290" y="448">Wikipedia · urlscan</text>
+
+  <rect class="box" x="500" y="382" width="210" height="86" rx="10"/>
+  <text class="h" x="520" y="410">Scoped web</text>
+  <text class="t" x="520" y="430">webpage · Scrapy</text>
+  <text class="t" x="520" y="448">sitemap · phone pages</text>
+
+  <rect class="box warn" x="730" y="382" width="210" height="86" rx="10"/>
+  <text class="h" x="750" y="410">Imports &amp; exchange</text>
+  <text class="t" x="750" y="430">Sherlock · Maigret · STIX</text>
+  <text class="t" x="750" y="448">MISP · OpenCTI</text>
+
+  <path class="bus" d="M145 468 V505"/>
+  <path class="bus" d="M375 468 V505"/>
+  <path class="bus" d="M605 468 V505"/>
+  <path class="bus" d="M835 468 V505"/>
+  <path class="bus" d="M145 505 H835"/>
+  <path class="flow" d="M190 505 V532"/>
+
+  <rect class="box accent" x="40" y="532" width="300" height="94" rx="10"/>
+  <text class="h" x="60" y="560">Canonicalization &amp; correlation</text>
+  <text class="t" x="60" y="580">Finding schema · exact graph</text>
+  <text class="t" x="60" y="598">evidence dedup</text>
+
+  <rect class="box" x="370" y="532" width="280" height="94" rx="10"/>
+  <text class="h" x="390" y="560">Reports &amp; exports</text>
+  <text class="t" x="390" y="580">self-contained HTML · JSON</text>
+  <text class="t" x="390" y="598">GraphML · CSP-escaped</text>
+
+  <rect class="box" x="680" y="532" width="260" height="94" rx="10"/>
+  <text class="h" x="700" y="560">Cases &amp; local state</text>
+  <text class="t" x="700" y="580">immutable versions · SQLite</text>
+  <text class="t" x="700" y="598">pacing · vault · backups</text>
+
+  <line class="flow" x1="340" y1="579" x2="370" y2="579"/>
+  <line class="flow" x1="650" y1="579" x2="680" y2="579"/>
+
+  <line class="rule" x1="40" y1="648" x2="1160" y2="648"/>
+
+  <line class="flow" x1="40" y1="670" x2="86" y2="670"/>
+  <text class="small" x="96" y="674">data / control flow</text>
+
+  <line x1="260" y1="670" x2="306" y2="670" stroke="#b26a00" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text class="small" x="316" y="674">audit event</text>
+
+  <text class="small" x="520" y="668">Outbound access is opt-in, host-scoped, paced, and recorded.</text>
+  <text class="small" x="520" y="686">A missing result is not evidence of absence; source failures are isolated.</text>
+</svg>

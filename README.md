@@ -1,6 +1,7 @@
 # OSINT Correlation Framework
 
 [![verify](https://github.com/nimeshupadhyay12/osint-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/nimeshupadhyay12/osint-framework/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/osint-correlation-framework.svg)](https://pypi.org/project/osint-correlation-framework/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
@@ -66,6 +67,21 @@ On another platform, create a virtual environment and run `python -m pip install
 ```
 
 The [phone research notes](docs/phone-research.md) record which links were actually observed in your [Start.me reference directory](https://start.me/p/b59RMv/osint). [Scrapy feed integration](docs/scrapy-feed.md) explains the new offline public-page export adapter.
+
+## Install from PyPI
+
+```powershell
+python -m pip install osint-correlation-framework
+osint demo
+```
+
+For the desktop and optional integrations:
+
+```powershell
+python -m pip install "osint-correlation-framework[desktop,crawler,exchange,documents,security,team]"
+```
+
+The package requires Python 3.11 or newer. PyPI: https://pypi.org/project/osint-correlation-framework/
 
 ## Install from GitHub
 

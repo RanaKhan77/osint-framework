@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add an `osint --version` flag that prints the installed package version and exits.
+
 ## 0.14.1 - 2026-12-11
 
 - Fix the CI test job to install the optional security, team, evidence, extraction, exchange, and document dependencies.

@@ -3,6 +3,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
+from osint_framework import __version__
 from osint_framework.cli import app
 
 runner = CliRunner()
@@ -84,3 +85,10 @@ def test_desktop_cli_missing_extra_is_actionable(monkeypatch):
     assert result.exit_code == 2
     assert "pip install" in result.output and "desktop" in result.output
     assert "Traceback" not in result.output
+
+
+def test_version_flag_prints_package_version():
+    result = runner.invoke(app, ["--version"])
+    assert result.exit_code == 0, result.output
+    assert __version__ in result.output
+    assert len(result.output.strip().splitlines()) == 1

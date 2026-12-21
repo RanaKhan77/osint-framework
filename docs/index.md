@@ -19,6 +19,7 @@ Evidence-first OSINT collection, tool interoperability, and conservative correla
 
 - [Security model](https://github.com/nimeshupadhyay12/osint-framework/blob/main/SECURITY.md)
 - [Contributing](https://github.com/nimeshupadhyay12/osint-framework/blob/main/CONTRIBUTING.md)
+- [Good first issues](https://github.com/nimeshupadhyay12/osint-framework/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 - [Code of conduct](https://github.com/nimeshupadhyay12/osint-framework/blob/main/CODE_OF_CONDUCT.md)
 - [Changelog](https://github.com/nimeshupadhyay12/osint-framework/blob/main/CHANGELOG.md)
 - [Citation metadata](https://github.com/nimeshupadhyay12/osint-framework/blob/main/CITATION.cff)

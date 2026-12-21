@@ -1,0 +1,65 @@
+name: Scoped task
+description: Propose a bounded, testable task for contributors
+title: "[Task]: "
+labels: ["help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for a bounded task that is ready for a contributor. For a reproducible defect use the bug template; for a larger idea use the feature template. Do not include secrets, real personal data, or real case evidence.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What is missing or inconsistent today, and why does it matter?
+      placeholder: The contributor guide says X, but the repository currently does Y.
+    validations:
+      required: true
+
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: Describe the smallest useful change. Include files, commands, or examples where known.
+      placeholder: Add docs/example.md and link it from docs/index.md. Keep the scope to documentation only.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List concrete checks a reviewer can verify.
+      placeholder: |
+        - [ ] The new guide covers ...
+        - [ ] Links resolve
+        - [ ] No secrets or real personal data are included
+    validations:
+      required: true
+
+  - type: input
+    id: area
+    attributes:
+      label: Area or files
+      description: Optional. CLI, docs, tests, CI, sources, desktop, or a likely file path.
+      placeholder: docs/, .github/workflows/, tests/test_cli.py
+
+  - type: textarea
+    id: tests
+    attributes:
+      label: Test plan
+      description: Which checks should pass, and what new test or verification is needed?
+      placeholder: python -m pytest tests/test_cli.py -q; manual link check
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: The task preserves authorization, rate limits, audit/provenance rules, and the synthetic-data policy.
+          required: true
+        - label: The task is small enough for a focused pull request or is split into clear sub-tasks.
+          required: true

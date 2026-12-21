@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Contributor guide
+    url: https://github.com/nimeshupadhyay12/osint-framework/blob/main/CONTRIBUTING.md
+    about: Read setup, testing, review, and safety expectations before opening a pull request.
+  - name: Good first issues
+    url: https://github.com/nimeshupadhyay12/osint-framework/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22
+    about: Browse scoped tasks for a first contribution.
   - name: Security report
     url: https://github.com/nimeshupadhyay12/osint-framework/security/advisories/new
     about: Report vulnerabilities privately. Do not open a public issue.

@@ -1,0 +1,83 @@
+name: New source or import adapter
+description: Propose a bounded collection source or offline import adapter
+title: "[Source]: "
+labels: ["enhancement", "source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read `CONTRIBUTING.md` and `ETHICS.md` before proposing a source. A researched catalog entry or an upstream API is not an implementation. Never include credentials, real personal data, or real case evidence in this issue.
+
+  - type: input
+    id: source_name
+    attributes:
+      label: Source or tool name
+      placeholder: 'Example: "ExampleProvider public lookup" or "ToolName JSON export"'
+    validations:
+      required: true
+
+  - type: input
+    id: upstream
+    attributes:
+      label: Official API or documentation URL
+      description: Link to the official API docs, terms, or export format documentation.
+      placeholder: https://example.org/docs/api
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Upstream version or export schema
+      description: The specific version or export format this proposal targets.
+      placeholder: API v2, export format 2026-01, or unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: access
+    attributes:
+      label: Credentials, access, and rate limits
+      description: Is this keyless or keyed? Which environment variables are required? What are the documented rate limits and terms?
+      placeholder: Keyless public API; 60 requests/minute; requires attribution; no login or scraping.
+    validations:
+      required: true
+
+  - type: textarea
+    id: schema
+    attributes:
+      label: Input, output, and scope
+      description: What input types are supported, what findings would be produced, and what is explicitly out of scope?
+      placeholder: Input is a domain. Output is a conservative observation with source URL and timestamp. No owner or identity claims.
+    validations:
+      required: true
+
+  - type: textarea
+    id: safety
+    attributes:
+      label: Legal basis and safety boundary
+      description: Describe the declared legal_basis and any restrictions. Explain how the adapter stays passive or explicitly authorized.
+      placeholder: Public registry lookup only; no bulk enumeration; no authentication bypass; respect robots and provider limits.
+    validations:
+      required: true
+
+  - type: textarea
+    id: fixtures
+    attributes:
+      label: Synthetic fixture and test plan
+      description: What synthetic payloads and tests would prove success, negative/unknown results, malformed input, and safe failure?
+      placeholder: Synthetic JSON fixture; tests for success, empty, malformed, rate limit, and missing key.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: The proposal uses official public interfaces and respects provider terms and rate limits.
+          required: true
+        - label: The proposal does not require login scraping, anti-bot workarounds, CAPTCHA bypass, or unlimited requests.
+          required: true
+        - label: I have not included secrets, real personal data, or real case evidence.
+          required: true

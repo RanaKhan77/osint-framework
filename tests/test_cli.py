@@ -4,6 +4,8 @@ from pathlib import Path
 from typer.testing import CliRunner
 
 from osint_framework.cli import app
+from osint_framework.integrations.subfinder import GauModule, SubfinderModule
+from osint_framework.registry import registry
 
 runner = CliRunner()
 
@@ -84,6 +86,26 @@ def test_desktop_cli_missing_extra_is_actionable(monkeypatch):
     assert result.exit_code == 2
     assert "pip install" in result.output and "desktop" in result.output
     assert "Traceback" not in result.output
+
+
+def _source_table_names(output: str) -> set[str]:
+    names = set()
+    for line in output.splitlines():
+        if line.startswith(("│", "|")):
+            first_cell = line.strip("│|").split("│")[0].split("|")[0].strip()
+            if first_cell:
+                names.add(first_cell)
+    return names
+
+
+def test_sources_lists_every_registered_module():
+    """Every built-in module plus the subfinder/gau imports must appear in the `osint sources` table."""
+    result = runner.invoke(app, ["sources"])
+    assert result.exit_code == 0, result.output
+    expected = {module.spec.name for module in registry().values()}
+    expected.update({SubfinderModule().spec.name, GauModule().spec.name})
+    missing = expected - _source_table_names(result.output)
+    assert not missing, "missing from osint sources: " + ", ".join(sorted(missing))
 
 
 def test_audit_verify_json(tmp_path):

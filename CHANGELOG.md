@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `osint audit-verify --json`, which prints one JSON object (`valid`, `verified_events`) for scripts and CI. The default text output and the exit codes are unchanged.
 - Expand contributor onboarding with a clearer contribution guide, scoped task and source issue templates, a fuller pull request checklist, and a good-first-issues link in the documentation index.
 
 ## 0.14.1 - 2026-12-11

@@ -137,3 +137,39 @@ def test_audit_verify_json(tmp_path):
     tampered = runner.invoke(app, ["audit-verify", "--state", str(state), "--json"])
     assert tampered.exit_code == 1
     assert json.loads(tampered.stdout) == {"valid": False, "verified_events": 0}
+
+
+def test_import_results_rejects_unsupported_tool_without_traceback(tmp_path):
+    state = tmp_path / "state"
+    out = tmp_path / "reports"
+    init = runner.invoke(app, ["init", "--state", str(state), "--accept-policy"])
+    assert init.exit_code == 0, init.output
+
+    fixture = tmp_path / "synthetic.json"
+    fixture.write_text('{"host": "www.example.org"}\n', encoding="utf-8")
+
+    result = runner.invoke(
+        app,
+        [
+            "import-results",
+            str(fixture),
+            "--tool",
+            "not-a-tool",
+            "--query",
+            "example.org",
+            "--type",
+            "domain",
+            "--purpose",
+            "Synthetic invalid importer test",
+            "--authorized",
+            "--state",
+            str(state),
+            "--out",
+            str(out),
+        ],
+    )
+    assert result.exit_code == 2, result.output
+    assert "Unsupported importer" in result.output
+    assert "sherlock" in result.output
+    assert "Traceback" not in result.output
+    assert not out.exists()

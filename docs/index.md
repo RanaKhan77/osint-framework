@@ -5,6 +5,7 @@ Evidence-first OSINT collection, tool interoperability, and conservative correla
 ## Start here
 
 - [Quickstart](quickstart.md)
+- [Configuration](configuration.md)
 - [Architecture](architecture.md)
 - [FAQ](faq.md)
 - [Roadmap](roadmap.md)

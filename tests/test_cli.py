@@ -92,3 +92,26 @@ def test_version_flag_prints_package_version():
     assert result.exit_code == 0, result.output
     assert __version__ in result.output
     assert len(result.output.strip().splitlines()) == 1
+
+
+def test_audit_verify_json(tmp_path):
+    from osint_framework.core.audit import AuditLog
+
+    state = tmp_path / "state"
+    assert runner.invoke(app, ["init", "--state", str(state), "--accept-policy"]).exit_code == 0
+
+    result = runner.invoke(app, ["audit-verify", "--state", str(state), "--json"])
+    assert result.exit_code == 0, result.output
+    report = json.loads(result.stdout)
+    assert report["valid"] is True
+    assert type(report["verified_events"]) is int and report["verified_events"] >= 1
+
+    text = runner.invoke(app, ["audit-verify", "--state", str(state)])
+    assert text.exit_code == 0 and "Audit chain: valid" in text.output
+
+    log = AuditLog(state)
+    with log.connect() as db:
+        db.execute("UPDATE events SET payload = payload || 'x' WHERE seq = (SELECT MIN(seq) FROM events)")
+    tampered = runner.invoke(app, ["audit-verify", "--state", str(state), "--json"])
+    assert tampered.exit_code == 1
+    assert json.loads(tampered.stdout) == {"valid": False, "verified_events": 0}

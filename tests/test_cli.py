@@ -87,11 +87,45 @@ def test_desktop_cli_missing_extra_is_actionable(monkeypatch):
     assert "pip install" in result.output and "desktop" in result.output
     assert "Traceback" not in result.output
 
+
+def _source_table_names(output: str) -> set[str]:
+    names = set()
+    for line in output.splitlines():
+        if line.startswith(("│", "|")):
+            first_cell = line.strip("│|").split("│")[0].split("|")[0].strip()
+            if first_cell:
+                names.add(first_cell)
+    return names
+
+
 def test_sources_lists_every_registered_module():
-    """Every built-in module plus the subfinder/gau imports must appear in `osint sources` (issue #10)."""
+    """Every built-in module plus the subfinder/gau imports must appear in the `osint sources` table."""
     result = runner.invoke(app, ["sources"])
     assert result.exit_code == 0, result.output
-    expected = [module.spec.name for module in registry().values()]
-    expected += [SubfinderModule().spec.name, GauModule().spec.name]
-    for name in expected:
-        assert name in result.output, "missing from osint sources: " + name
+    expected = {module.spec.name for module in registry().values()}
+    expected.update({SubfinderModule().spec.name, GauModule().spec.name})
+    missing = expected - _source_table_names(result.output)
+    assert not missing, "missing from osint sources: " + ", ".join(sorted(missing))
+
+
+def test_audit_verify_json(tmp_path):
+    from osint_framework.core.audit import AuditLog
+
+    state = tmp_path / "state"
+    assert runner.invoke(app, ["init", "--state", str(state), "--accept-policy"]).exit_code == 0
+
+    result = runner.invoke(app, ["audit-verify", "--state", str(state), "--json"])
+    assert result.exit_code == 0, result.output
+    report = json.loads(result.stdout)
+    assert report["valid"] is True
+    assert type(report["verified_events"]) is int and report["verified_events"] >= 1
+
+    text = runner.invoke(app, ["audit-verify", "--state", str(state)])
+    assert text.exit_code == 0 and "Audit chain: valid" in text.output
+
+    log = AuditLog(state)
+    with log.connect() as db:
+        db.execute("UPDATE events SET payload = payload || 'x' WHERE seq = (SELECT MIN(seq) FROM events)")
+    tampered = runner.invoke(app, ["audit-verify", "--state", str(state), "--json"])
+    assert tampered.exit_code == 1
+    assert json.loads(tampered.stdout) == {"valid": False, "verified_events": 0}

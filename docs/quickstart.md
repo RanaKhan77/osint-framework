@@ -30,11 +30,14 @@ equivalent.
 ## First run
 
 ```powershell
+osint --version
 osint sources
 osint doctor
 osint demo
 ```
 
+`osint --version` prints the installed version on one line and exits, which is
+handy to include in issue reports.
 `osint sources` lists the available adapters. `osint doctor` checks local setup and
 the last saved source outcomes without contacting providers. `osint demo` is
 synthetic and fully offline. It writes HTML, JSON, and graph exports under

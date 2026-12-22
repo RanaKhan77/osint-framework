@@ -3,6 +3,8 @@
 import asyncio
 import json
 import sqlite3
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as metadata_version
 from pathlib import Path
 from typing import Annotated
 
@@ -11,6 +13,7 @@ from pydantic import ValidationError
 from rich.console import Console
 from rich.table import Table
 
+from . import __version__
 from .core.audit import AuditLog
 from .core.cases import CaseStore
 from .core.engine import Engine
@@ -35,6 +38,35 @@ Matching identifiers are leads; they do not establish a person's identity.
 Queries are audited locally. Reports contain raw evidence and may contain personal data.
 This confirmation records the operator's statement; it does not verify consent.
 """
+
+
+def package_version() -> str:
+    """Return the installed package version, with a source-tree fallback."""
+    try:
+        return metadata_version("osint-correlation-framework")
+    except PackageNotFoundError:
+        return __version__
+
+
+def _version_callback(value: bool) -> None:
+    if value:
+        typer.echo(f"osint {package_version()}")
+        raise typer.Exit()
+
+
+@app.callback()
+def main(
+    version: Annotated[
+        bool,
+        typer.Option(
+            "--version",
+            callback=_version_callback,
+            is_eager=True,
+            help="Show the version and exit",
+        ),
+    ] = False,
+) -> None:
+    """OSINT Correlation Framework command line."""
 
 
 def failure(exc):

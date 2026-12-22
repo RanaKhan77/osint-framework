@@ -126,6 +126,7 @@ The framework separates interfaces, guardrails, collection adapters, and evidenc
 ## Documentation
 
 - [Quickstart](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/quickstart.md)
+- [Configuration](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/configuration.md)
 - [Architecture](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/architecture.md)
 - [FAQ](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/faq.md)
 - [Roadmap](https://github.com/nimeshupadhyay12/osint-framework/blob/main/docs/roadmap.md)

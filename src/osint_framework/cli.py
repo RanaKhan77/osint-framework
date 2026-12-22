@@ -181,10 +181,15 @@ def import_results(file: Annotated[Path, typer.Argument(exists=True, dir_okay=Fa
 
 
 @app.command("audit-verify")
-def audit_verify(state: State = DEFAULT_STATE):
+def audit_verify(state: State = DEFAULT_STATE,
+                 as_json: Annotated[bool, typer.Option("--json", help="Print one JSON object for scripts and CI")] = False):
     """Check the local audit chain for accidental or un-recomputed edits."""
     valid, count = AuditLog(state).verify()
-    console.print(f"Audit chain: {'valid' if valid else 'INVALID'}; {count} verified events")
+    if as_json:
+        # Plain print, not Rich, so stdout is exactly one JSON object.
+        print(json.dumps({"valid": valid, "verified_events": count}))
+    else:
+        console.print(f"Audit chain: {'valid' if valid else 'INVALID'}; {count} verified events")
     if not valid:
         raise typer.Exit(1)
 

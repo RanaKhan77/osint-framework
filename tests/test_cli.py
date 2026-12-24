@@ -22,6 +22,16 @@ def test_sources_and_demo_need_no_consent_or_network(tmp_path):
     assert report["results"][0]["findings"][0]["metadata"]["synthetic"]
 
 
+def test_init_declining_policy_does_not_create_state(tmp_path):
+    state = tmp_path / "state"
+    result = runner.invoke(app, ["init", "--state", str(state)], input="n\n")
+
+    assert result.exit_code == 1
+    assert "Authorized-use policy" in result.output
+    assert "I confirm" in result.output
+    assert not state.exists()
+
+
 def test_cli_authorization_gate_and_offline_import(tmp_path):
     state = tmp_path / "state"
     args = ["run", "example.org", "--type", "domain", "--purpose", "Authorized fixture case", "--state", str(state)]

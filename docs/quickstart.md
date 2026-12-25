@@ -98,5 +98,6 @@ sensitive local files.
   together.
 - [FAQ](faq.md) — scope, data handling, and limitations.
 - [Roadmap](roadmap.md) — near-term work and explicit non-goals.
+- [Shell completion](shell-completion.md) - optional command and flag completion for bash, zsh, fish, and PowerShell.
 - [Full README](https://github.com/nimeshupadhyay12/osint-framework#readme) — source
   catalogue, integration contracts, and advanced workflows.

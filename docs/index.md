@@ -15,6 +15,7 @@ Evidence-first OSINT collection, tool interoperability, and conservative correla
 - [Plugins and integrations](plugins.md)
 - [Phone research](phone-research.md)
 - [Validation](validation-v014.md)
+- [Shell completion](shell-completion.md)
 
 ## Project and security
 

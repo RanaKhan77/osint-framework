@@ -11,6 +11,38 @@ from osint_framework.registry import registry
 runner = CliRunner()
 
 
+def test_version_falls_back_to_package_version(monkeypatch):
+    from importlib.metadata import PackageNotFoundError
+
+    from osint_framework import cli
+
+    def missing_distribution(_name):
+        raise PackageNotFoundError
+
+    monkeypatch.setattr(cli, "metadata_version", missing_distribution)
+    assert cli.package_version() == __import__("osint_framework").__version__
+    result = runner.invoke(app, ["--version"])
+    assert result.exit_code == 0, result.output
+    assert result.output == f"osint {__import__('osint_framework').__version__}\n"
+
+
+def test_module_entry_point_prints_version_without_writing(tmp_path):
+    import subprocess
+    import sys
+
+    result = subprocess.run(
+        [sys.executable, "-m", "osint_framework", "--version"],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == f"osint {__import__('osint_framework').__version__}\n"
+    assert result.stderr == ""
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_sources_and_demo_need_no_consent_or_network(tmp_path):
     result = runner.invoke(app, ["sources"])
     assert result.exit_code == 0, result.output

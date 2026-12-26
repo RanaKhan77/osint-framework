@@ -79,4 +79,3 @@ def test_cases_list_json_is_one_parseable_array(tmp_path):
     assert all({"id", "title", "runs"} <= set(item) for item in data)
     plain = runner.invoke(app, ["cases", "list", "--state", str(state)])
     assert plain.exit_code == 0 and "Synthetic one" in plain.output and not plain.output.lstrip().startswith("[")
-

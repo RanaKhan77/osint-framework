@@ -30,7 +30,6 @@ when a safety, evidence-integrity, or maintenance issue is more urgent.
 - Add `osint --version` and a test that the CLI version matches the package version.
 - Document `osint export-schema` and add a test that the exported schema matches the
   Pydantic models.
-- Add an `examples/README.md` that maps each fixture to its import command.
 - Add a minimal plugin template under `examples/plugins/` with a test.
 - Add a troubleshooting guide for common setup, missing-key, and source-health
   failures.

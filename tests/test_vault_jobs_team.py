@@ -92,7 +92,9 @@ def test_vault_rejects_existing_directory_and_modified_ciphertext(tmp_path):
     path = tmp_path / "artifact.enc"
     vault.write_bytes(path, b"fixture bytes")
     assert vault.read_bytes(path) == b"fixture bytes"
-    path.write_bytes(path.read_bytes()[:-1] + b"!")
+    tampered = bytearray(path.read_bytes())
+    tampered[-1] ^= 0xFF  # the last byte is a random GCM tag byte; a constant replacement collides 1-in-256
+    path.write_bytes(bytes(tampered))
     with pytest.raises(ValueError, match="authentication"):
         vault.read_bytes(path)
 

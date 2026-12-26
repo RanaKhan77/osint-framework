@@ -9,6 +9,16 @@ description = "Evidence-first OSINT collection, tool interoperability, and conse
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+keywords = ["osint", "open-source-intelligence", "threat-intelligence", "security", "investigation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Security",
+]
 dependencies = ["httpx>=0.28,<0.29", "pydantic>=2.10,<3", "networkx>=3.4,<4", "typer>=0.15,<1", "rich>=13.9,<16", "beautifulsoup4>=4.13,<5", "phonenumbers>=9,<10"]
 
 [project.optional-dependencies]

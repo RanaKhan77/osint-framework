@@ -338,8 +338,14 @@ def case_create(title: str, state: State = DEFAULT_STATE):
 
 
 @cases_app.command("list")
-def case_list(state: State = DEFAULT_STATE):
-    for item in CaseStore(state).list():
+def case_list(state: State = DEFAULT_STATE,
+              as_json: Annotated[bool, typer.Option("--json", help="Print one JSON array for scripts and CI")] = False):
+    items = CaseStore(state).list()
+    if as_json:
+        # Plain print, not Rich, so stdout is exactly one JSON document.
+        print(json.dumps(items))
+        return
+    for item in items:
         console.print(f"{item['id']}  {item['title']}  ({item['runs']} runs)")
 
 

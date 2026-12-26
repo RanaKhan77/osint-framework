@@ -66,3 +66,16 @@ def test_phone_command_accepts_case(tmp_path):
         "--state", str(state), "--case", case_id, "--out", str(tmp_path / "out")])
     assert result.exit_code == 0, result.output
     assert len(CaseStore(state).reports(case_id)) == 1
+
+
+def test_cases_list_json_is_one_parseable_array(tmp_path):
+    state = tmp_path / "state"
+    for title in ("Synthetic one", "Synthetic two"):
+        assert runner.invoke(app, ["cases", "create", title, "--state", str(state)]).exit_code == 0
+    result = runner.invoke(app, ["cases", "list", "--json", "--state", str(state)])
+    assert result.exit_code == 0, result.output
+    data = json.loads(result.output)
+    assert sorted(item["title"] for item in data) == ["Synthetic one", "Synthetic two"]
+    assert all({"id", "title", "runs"} <= set(item) for item in data)
+    plain = runner.invoke(app, ["cases", "list", "--state", str(state)])
+    assert plain.exit_code == 0 and "Synthetic one" in plain.output and not plain.output.lstrip().startswith("[")

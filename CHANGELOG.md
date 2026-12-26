@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `osint cases list --json`, which prints one JSON array of the existing case summaries for scripts and CI. The default text output is unchanged.
 - Add `examples/README.md`, which lists each example file with the command that reads it.
 - Add an `osint --version` flag that prints the installed package version and exits.
 - Add `osint audit-verify --json`, which prints one JSON object (`valid`, `verified_events`) for scripts and CI. The default text output and the exit codes are unchanged.
